@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absensi Briefing Guru</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0f766e">
+<style>
+:root{--p:#0f766e;--bg:#f4f6f3;--c:#fff;--t:#1c2623;--m:#66736f;--l:#dce3df}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:66px}
+header{background:var(--p);color:#fff;padding:12px 16px;font-weight:700;font-size:16px}
+main{padding:12px;max-width:1100px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--l)}
+nav button{flex:1;border:0;background:none;padding:13px 2px;font-size:12px;color:var(--m)}
+nav button.on{color:var(--p);font-weight:700;box-shadow:inset 0 3px var(--p)}
+.card{background:var(--c);border:1px solid var(--l);border-radius:8px;padding:12px;margin-bottom:10px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{border:1px solid #c3ccc7;border-radius:6px;padding:7px;max-width:100%}
+button{cursor:pointer}
+.b{background:var(--p);color:#fff;border:0;border-radius:6px;padding:8px 14px}
+.b2{background:#fff;color:var(--p);border:1px solid var(--p);border-radius:6px;padding:8px 12px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.g{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--l);flex-wrap:wrap}
+.codes button{border:1px solid #c3ccc7;background:#fff;border-radius:6px;min-width:40px;padding:8px 6px;margin-left:3px}
+.codes button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.m{color:var(--m);font-size:13px}
+.w{background:#fff4d6;border:1px solid #f0d58a;padding:8px 10px;border-radius:6px;margin-bottom:10px;font-size:13px}
+.cell{width:56px;text-align:center;border:1px solid #c3ccc7;border-radius:6px;padding:4px 0;cursor:pointer}
+.cell b{display:block;font-size:16px;min-height:22px}
+.R{background:#e53935;color:#fff}.Y{background:#ffeb3b}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;font-size:12px}
+td,th{border:1px solid #444;padding:3px 6px;text-align:center}
+td.l{text-align:left;white-space:nowrap}
+.V{writing-mode:vertical-rl;text-orientation:upright;font-weight:700;letter-spacing:2px}
+@media print{header,nav,.np{display:none!important}body{background:#fff;padding:0}.card{border:0;padding:0}.sc{overflow:visible}@page{size:landscape;margin:10mm}table{font-size:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header>Absensi Briefing Guru</header><main id="m"></main><nav id="n"></nav>
+<script>
+const K='absen_v1',C=['1','p','ib','i','s','0'],H=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+D=D||{guru:[],hari:[],abs:{},per:{},judul:'Rekap Kehadiran Briefing'};
+let T=0,qg='';
+const $=s=>document.querySelector(s),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('Data gagal disimpan di browser ini.')}},
+iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+pd=s=>{const a=s.split('-');return new Date(a[0],a[1]-1,a[2])},
+rng=(a,b)=>{const r=[];if(!a||!b)return r;for(let d=pd(a),n=0;iso(d)<=b&&n<400;d.setDate(d.getDate()+1),n++)r.push(iso(d));return r},
+uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+dl=(n,t,x)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:t}));a.download=n;a.click()},
+per=()=>{const n=new Date();return[D.per.f||iso(new Date(n.getFullYear(),n.getMonth(),1)),D.per.t||iso(n)]};
+let tgl=iso(new Date());
+function jenis(s){const h=D.hari.find(x=>s>=x.from&&s<=x.to),w=pd(s).getDay();
+ if(h&&h.jenis=='L')return{t:'L',l:h.label};
+ if(w==0||w==6)return{t:'L',l:''};
+ if(h)return{t:'A',l:h.label,e:h.hitung};
+ return{t:'N'}}
+const eff=s=>{const j=jenis(s);return j.t=='N'||(j.t=='A'&&j.e)};
+const cls=j=>j.t=='L'?'R':j.t=='A'?'Y':'';
+function R(){const v=[vH,vQ,vR,vK,vS][T]();$('#m').innerHTML=v;$('#n').innerHTML=['Harian','Isi Cepat','Rekap','Hari Khusus','Pengaturan'].map((x,i)=>`<button class="${i==T?'on':''}" onclick="T=${i};R()">${x}</button>`).join('')}
+
+/* HARIAN */
+function vH(){const j=jenis(tgl),a=D.abs[tgl]||{};
+ let h=`<div class=card><div class=row><input type=date value="${tgl}" onchange="tgl=this.value||tgl;R()"><b>${H[pd(tgl).getDay()]}</b><button class=b2 onclick="semua()">Semua hadir (yang belum diisi)</button></div>`;
+ if(j.t!='N')h+=`<div class=w>${j.t=='L'?'Akhir pekan / libur':'Agenda'}${j.l?': '+esc(j.l):''}. Tetap bisa diisi jika briefing berjalan.</div>`;
+ h+=D.guru.length?D.guru.map(g=>`<div class=g><div><b>${esc(g.nama)}</b><div class=m>${esc(g.posisi)}${g.s=='t'?' · absensi terpisah':''}</div></div><div class=codes>${C.map(c=>`<button class="${a[g.id]==c?'on':''}" onclick="st('${g.id}','${c}')">${c}</button>`).join('')}</div></div>`).join(''):'<p class=m>Belum ada guru. Tambahkan dulu di Pengaturan.</p>';
+ return h+'<p class=m>1 hadir · p piket · ib izin tidak briefing · i izin · s sakit · 0 tanpa keterangan</p></div>'}
+function st(id,c){const a=D.abs[tgl]=D.abs[tgl]||{};if(a[id]==c)delete a[id];else a[id]=c;save();R()}
+function semua(){const a=D.abs[tgl]=D.abs[tgl]||{};D.guru.forEach(g=>{if(g.s!='t'&&!a[g.id])a[g.id]='1'});save();R()}
+
+/* PERIODE */
+function perBox(){const p=per();return `<div class=row><input type=date value="${p[0]}" onchange="sp('f',this.value)"><span>s/d</span><input type=date value="${p[1]}" onchange="sp('t',this.value)"></div><div class=row><button class=b2 onclick="pre('p')">Pekan ini</button><button class=b2 onclick="pre('b')">Bulan ini</button><button class=b2 onclick="pre('l')">Bulan lalu</button></div>`}
+function sp(k,v){if(v){D.per[k]=v;save();R()}}
+function pre(k){const n=new Date(),y=n.getFullYear(),m=n.getMonth();let f,t=n;
+ if(k=='b')f=new Date(y,m,1);else if(k=='l'){f=new Date(y,m-1,1);t=new Date(y,m,0)}else f=new Date(y,m,n.getDate()-(n.getDay()+6)%7);
+ D.per={f:iso(f),t:iso(t)};save();R()}
+
+/* ISI CEPAT */
+function vQ(){if(!D.guru.length)return'<div class=card>Tambahkan guru di Pengaturan.</div>';
+ const g=D.guru.find(x=>x.id==qg)||D.guru[0];qg=g.id;const ds=rng(...per());
+ return `<div class=card><div class=row><select onchange="qg=this.value;R()">${D.guru.map(x=>`<option value="${x.id}" ${x.id==g.id?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></div>${perBox()}
+<div class=row>${ds.map(d=>{const j=jenis(d),c=(D.abs[d]||{})[g.id]||'';return `<div class="cell ${cls(j)}" ${eff(d)?`onclick="cyc('${d}','${g.id}')"`:''}><small>${pd(d).getDate()}/${pd(d).getMonth()+1}</small><b>${eff(d)?c:''}</b></div>`}).join('')}</div>
+<div class=row><span>Isi yang kosong dengan</span><select id=fc>${C.map(c=>`<option>${c}</option>`).join('')}</select><button class=b onclick="isi('${g.id}')">Isi</button></div>
+<p class=m>Ketuk tanggal untuk mengganti kode. Merah: libur. Kuning: agenda.</p></div>`}
+function cyc(d,id){const a=D.abs[d]=D.abs[d]||{},L=['',...C],n=L[(L.indexOf(a[id]||'')+1)%7];n?a[id]=n:delete a[id];save();R()}
+function isi(id){const c=$('#fc').value;rng(...per()).forEach(d=>{if(eff(d)){const a=D.abs[d]=D.abs[d]||{};if(!a[id])a[id]=c}});save();R()}
+
+/* HARI KHUSUS */
+function vK(){return `<div class=card><div class=row><input type=date id=hf><span>s/d</span><input type=date id=ht></div><div class=row><select id=hj><option value=L>Libur / tanggal merah</option><option value=A>Agenda kegiatan (kuning)</option></select><input id=hl placeholder="Keterangan, mis. Festival"></div><label class=row><input type=checkbox id=hh> Agenda tetap dihitung sebagai hari efektif</label><button class=b onclick="addK()">Tambah</button></div>
+<div class=card>${D.hari.length?[...D.hari].sort((a,b)=>a.from<b.from?-1:1).map(h=>`<div class=g><div><b>${esc(h.label||'(tanpa keterangan)')}</b><div class=m>${h.from} s/d ${h.to} · ${h.jenis=='L'?'Libur':'Agenda '+(h.hitung?'(dihitung)':'(tidak dihitung)')}</div></div><button class=b2 onclick="delK('${h.id}')">Hapus</button></div>`).join(''):'<p class=m>Belum ada. Sabtu dan Minggu otomatis dianggap libur.</p>'}</div>`}
+function addK(){let f=$('#hf').value,t=$('#ht').value||f;if(!f)return alert('Isi tanggal mulai dulu.');if(t<f)[f,t]=[t,f];D.hari.push({id:uid(),from:f,to:t,jenis:$('#hj').value,label:$('#hl').value.trim(),hitung:$('#hh').checked});save();R()}
+function delK(id){D.hari=D.hari.filter(h=>h.id!=id);save();R()}
+
+/* REKAP */
+function vR(){const p=per(),ds=rng(p[0],p[1]),ef=ds.filter(eff).length,J=ds.map(jenis),n=D.guru.length;
+ const S=D.guru.map(g=>{const o={'1':0,p:0,ib:0,i:0,s:0,'0':0};let f=0;ds.forEach(d=>{const c=(D.abs[d]||{})[g.id];if(eff(d)&&c){o[c]++;f++}});return{o,f,pc:f&&ef?Math.round(o['1']/ef*100)+'%':'-'}});
+ const kos=D.guru.map((g,i)=>[g,ef-S[i].f]).filter(x=>x[1]>0);
+ const w=kos.length?`<div class="w np">Belum lengkap: ${kos.map(x=>esc(x[0].nama)+' ('+x[1]+' hari'+(x[0].s=='t'?', menunggu absensi terpisah':'')+')').join('; ')}. Tetap bisa dicetak atau diekspor; sel kosong dibiarkan kosong.</div>`:'';
+ const mg=[];ds.forEach(d=>{const m=B[pd(d).getMonth()]+' '+pd(d).getFullYear();mg.length&&mg[mg.length-1][0]==m?mg[mg.length-1][1]++:mg.push([m,1])});
+ let t=`<table><tr><th rowspan=2>No</th><th rowspan=2>Posisi</th><th rowspan=2>Nama</th>${mg.map(m=>`<th colspan=${m[1]}>${m[0]}</th>`).join('')}<th colspan=6>Rekap</th></tr><tr>${ds.map((d,i)=>`<th class="${cls(J[i])}">${pd(d).getDate()}</th>`).join('')}<th>%</th><th>p</th><th>ib</th><th>i</th><th>s</th><th>0</th></tr>`;
+ D.guru.forEach((g,r)=>{t+=`<tr><td>${r+1}</td><td class=l>${esc(g.posisi)}</td><td class=l>${esc(g.nama)}</td>`;
+  for(let i=0;i<ds.length;){const j=J[i];
+   if(j.t=='A'&&!j.e){let k=i;while(k<ds.length&&J[k].t=='A'&&!J[k].e&&J[k].l==j.l)k++;if(r==0)t+=`<td class=Y colspan=${k-i} rowspan=${n}><span class=V>${esc(j.l)}</span></td>`;i=k;continue}
+   t+=`<td class="${cls(j)}">${j.t=='L'?'':(D.abs[ds[i]]||{})[g.id]||''}</td>`;i++}
+  const s=S[r];t+=`<td><b>${s.pc}</b></td>${['p','ib','i','s','0'].map(k=>`<td>${s.f?s.o[k]:''}</td>`).join('')}</tr>`});
+ return `<div class="card np">${perBox()}<div class=row><button class=b onclick="window.print()">Cetak / simpan PDF</button><button class=b2 onclick="csv()">Ekspor ke Excel (CSV)</button></div></div>${w}<div class=card><div class=sc><h3 style="margin:0 0 4px">${esc(D.judul)}</h3><div class=m style="margin-bottom:6px">Periode ${p[0]} s/d ${p[1]} · Hari efektif: ${ef}</div>${n?t+'</table>':'<p>Belum ada guru.</p>'}</div></div>`}
+function csv(){const p=per(),ds=rng(p[0],p[1]),ef=ds.filter(eff).length,q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const X=[['sep=;'],[q(D.judul)],[q('Periode '+p[0]+' s/d '+p[1]+' | Hari efektif '+ef)],['No','Posisi','Nama',...ds.map(d=>pd(d).getDate()+'/'+(pd(d).getMonth()+1)),'%','p','ib','i','s','0'].map(q)];
+ D.guru.forEach((g,r)=>{const o={'1':0,p:0,ib:0,i:0,s:0,'0':0};let f=0;
+  const cs=ds.map(d=>{const j=jenis(d),c=(D.abs[d]||{})[g.id]||'';if(!eff(d))return j.t=='A'?j.l:'L';if(c){o[c]++;f++}return c});
+  X.push([r+1,g.posisi,g.nama,...cs,f&&ef?Math.round(o['1']/ef*100)+'%':'-',...['p','ib','i','s','0'].map(k=>f?o[k]:'')].map(q))});
+ dl('rekap_'+p[0]+'_'+p[1]+'.csv','text/csv','\ufeff'+X.map(r=>r.join(';')).join('\r\n'))}
+
+/* PENGATURAN */
+function vS(){return `<div class=card><b>Judul rekap</b><div class=row><input value="${esc(D.judul)}" onchange="D.judul=this.value;save()" style="flex:1"></div></div>
+<div class=card><b>Tambah guru</b><div class=row><input id=gp placeholder="Posisi, mis. SD 1A"><input id=gn placeholder="Nama"><select id=gs><option value=b>Berdasar briefing</option><option value=t>Absensi terpisah</option></select><button class=b onclick="addG()">Tambah</button></div>
+<p class=m>Atau tempel banyak sekaligus, satu baris satu guru, format: Posisi | Nama</p><textarea id=gb rows=4 style="width:100%"></textarea><div class=row><button class=b2 onclick="bulk()">Tambah dari daftar</button></div></div>
+<div class=card>${D.guru.map((g,i)=>`<div class=g><div><b>${esc(g.nama)}</b><div class=m>${esc(g.posisi)}</div></div><div class=codes><button onclick="mv(${i},-1)">↑</button><button onclick="mv(${i},1)">↓</button><button onclick="tg('${g.id}')">${g.s=='t'?'Terpisah':'Briefing'}</button><button onclick="rm('${g.id}')">✕</button></div></div>`).join('')||'<p class=m>Belum ada guru.</p>'}</div>
+<div class=card><b>Cadangan data</b><p class=m>Data hanya tersimpan di browser perangkat ini. Ekspor cadangan secara rutin.</p><div class=row><button class=b onclick="bk()">Ekspor cadangan</button><input type=file accept=".json" onchange="imp(this.files[0])"></div></div>`}
+function addG(){const n=$('#gn').value.trim();if(!n)return alert('Isi nama guru dulu.');D.guru.push({id:uid(),nama:n,posisi:$('#gp').value.trim(),s:$('#gs').value});save();R()}
+function bulk(){$('#gb').value.split('\n').forEach(l=>{const a=l.split(/[|;\t]/).map(x=>x.trim()),n=a.length>1?a[1]:a[0];if(n)D.guru.push({id:uid(),nama:n,posisi:a.length>1?a[0]:'',s:'b'})});save();R()}
+const mv=(i,d)=>{const j=i+d;if(j<0||j>=D.guru.length)return;[D.guru[i],D.guru[j]]=[D.guru[j],D.guru[i]];save();R()};
+const tg=id=>{const g=D.guru.find(x=>x.id==id);g.s=g.s=='t'?'b':'t';save();R()};
+const rm=id=>{if(confirm('Hapus guru ini beserta data absennya?')){D.guru=D.guru.filter(g=>g.id!=id);Object.values(D.abs).forEach(a=>delete a[id]);save();R()}};
+const bk=()=>dl('cadangan_absensi_'+iso(new Date())+'.json','application/json',JSON.stringify(D));
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.guru))throw 0;if(confirm('Ganti semua data dengan cadangan ini?')){D=x;D.hari=D.hari||[];D.abs=D.abs||{};D.per=D.per||{};save();R()}}catch(e){alert('File cadangan tidak valid.')}};r.readAsText(f)}
+
+R();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
