@@ -1,15 +1,23 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Absensi Briefing Guru</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0f766e">
+<title>Absensi Briefing Guru</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f766e">
 <style>
 :root{--p:#0f766e;--bg:#f4f6f3;--c:#fff;--t:#1c2623;--m:#66736f;--l:#dce3df}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:66px}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--t)}
 header{background:var(--p);color:#fff;padding:12px 16px;font-weight:700;font-size:16px}
 main{padding:12px;max-width:1100px;margin:auto}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--l)}
-nav button{flex:1;border:0;background:none;padding:13px 2px;font-size:12px;color:var(--m)}
-nav button.on{color:var(--p);font-weight:700;box-shadow:inset 0 3px var(--p)}
+header{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+#hb{background:none;border:0;color:#fff;padding:4px;display:flex;border-radius:6px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#dr{position:fixed;top:0;bottom:0;left:0;width:260px;max-width:82%;background:var(--c);z-index:20;transform:translateX(-100%);transition:transform .2s,visibility .2s;padding:14px 8px;box-shadow:2px 0 12px rgba(0,0,0,.2);visibility:hidden}
+#dr.o{transform:none;visibility:visible}
+#dr h2{font-size:15px;margin:4px 10px 12px;color:var(--p)}
+#dr button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 10px;border-radius:8px;text-align:left;color:var(--t)}
+#dr button.on{background:#e3f1ee;color:var(--p);font-weight:700}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15;display:none}
+#ov.o{display:block}
+@media (prefers-reduced-motion:reduce){#dr{transition:none}}
 .card{background:var(--c);border:1px solid var(--l);border-radius:8px;padding:12px;margin-bottom:10px}
 input,select,textarea,button{font:inherit}
 input,select,textarea{border:1px solid #c3ccc7;border-radius:6px;padding:7px;max-width:100%}
@@ -31,13 +39,22 @@ table{border-collapse:collapse;font-size:12px}
 td,th{border:1px solid #444;padding:3px 6px;text-align:center}
 td.l{text-align:left;white-space:nowrap}
 .V{writing-mode:vertical-rl;text-orientation:upright;font-weight:700;letter-spacing:2px}
-@media print{header,nav,.np{display:none!important}body{background:#fff;padding:0}.card{border:0;padding:0}.sc{overflow:visible}@page{size:landscape;margin:10mm}table{font-size:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body>
-<header>Absensi Briefing Guru</header><main id="m"></main><nav id="n"></nav>
+@media print{header,#dr,#ov,.np{display:none!important}body{background:#fff;padding:0}.card{border:0;padding:0}.sc{overflow:visible}.po{display:inline!important}table{font-size:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.dok{font-family:"Times New Roman",Times,serif;color:#000;font-size:13px}
+.dok table{width:100%}.dok th,.dok td{border:1px solid #000}.dok td.l{white-space:normal}
+.kop{display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:1px solid #777;padding-bottom:8px;margin-bottom:12px;font-weight:700;font-size:16px;color:#555;text-align:center}
+.kop img{height:64px}
+.jd{text-align:center;font-weight:700;margin:6px 0 10px}
+.ttd{margin:18px 0 0 auto;width:220px;text-align:center}.sp{height:64px}.sp img{height:64px;max-width:100%}
+.cat{margin-top:10px}.sgc{border:1px solid var(--l);border-radius:8px;padding:10px;margin-top:10px}.tb{position:sticky;top:55px;z-index:4}.ki{width:100%;margin-top:6px}.po{display:none}
+</style><style id=pg></style></head><body>
+<header><button id=hb onclick="tm()" aria-label="Menu" aria-expanded="false"><svg class=i viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span id=ht>Absensi Briefing Guru</span></header><div id=ov onclick="tm(0)"></div><aside id=dr aria-label="Menu"></aside><main id="m"></main>
 <script>
 const K='absen_v1',C=['1','p','ib','i','s','0'],H=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 D=D||{guru:[],hari:[],abs:{},per:{},judul:'Rekap Kehadiran Briefing'};
+D.ket=D.ket||{};D.kop=D.kop||{};D.nt=D.nt||NT0();D.bk=D.bk||[];fixJ();
 let T=0,qg='';
 const $=s=>document.querySelector(s),
 esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
@@ -56,13 +73,16 @@ function jenis(s){const h=D.hari.find(x=>s>=x.from&&s<=x.to),w=pd(s).getDay();
  return{t:'N'}}
 const eff=s=>{const j=jenis(s);return j.t=='N'||(j.t=='A'&&j.e)};
 const cls=j=>j.t=='L'?'R':j.t=='A'?'Y':'';
-function R(){const v=[vH,vQ,vR,vK,vS][T]();$('#m').innerHTML=v;$('#n').innerHTML=['Harian','Isi Cepat','Rekap','Hari Khusus','Pengaturan'].map((x,i)=>`<button class="${i==T?'on':''}" onclick="T=${i};R()">${x}</button>`).join('')}
+const MN=[['Beranda','<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'],['Harian','<path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/>'],['Isi Cepat','<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'],['Rekap','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>'],['Dokumen','<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"/>'],['Notulensi','<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'],['Riwayat','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['Hari Khusus','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],['Pengaturan','<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>']];
+function tm(o){const d=$('#dr'),x=o===undefined?!d.classList.contains('o'):!!o;d.classList.toggle('o',x);$('#ov').classList.toggle('o',x);$('#hb').setAttribute('aria-expanded',x)}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')tm(0)});
+function R(){$('#m').innerHTML=[vB,vH,vQ,vR,vD,vN,vW,vK,vS][T]();$('#pg').textContent='@page{size:'+(T==4?'portrait':'landscape')+';margin:12mm}';$('#ht').textContent=MN[T][0];$('#dr').innerHTML='<h2>Absensi Briefing</h2>'+MN.map((x,i)=>`<button class="${i==T?'on':''}" onclick="T=${i};tm(0);R();scrollTo(0,0)"><svg class=i viewBox="0 0 24 24">${x[1]}</svg>${x[0]}</button>`).join('')}
 
 /* HARIAN */
 function vH(){const j=jenis(tgl),a=D.abs[tgl]||{};
  let h=`<div class=card><div class=row><input type=date value="${tgl}" onchange="tgl=this.value||tgl;R()"><b>${H[pd(tgl).getDay()]}</b><button class=b2 onclick="semua()">Semua hadir (yang belum diisi)</button></div>`;
  if(j.t!='N')h+=`<div class=w>${j.t=='L'?'Akhir pekan / libur':'Agenda'}${j.l?': '+esc(j.l):''}. Tetap bisa diisi jika briefing berjalan.</div>`;
- h+=D.guru.length?D.guru.map(g=>`<div class=g><div><b>${esc(g.nama)}</b><div class=m>${esc(g.posisi)}${g.s=='t'?' · absensi terpisah':''}</div></div><div class=codes>${C.map(c=>`<button class="${a[g.id]==c?'on':''}" onclick="st('${g.id}','${c}')">${c}</button>`).join('')}</div></div>`).join(''):'<p class=m>Belum ada guru. Tambahkan dulu di Pengaturan.</p>';
+ h+=D.guru.length?D.guru.map(g=>`<div class=g><div><b>${esc(g.nama)}</b><div class=m>${esc(g.posisi)}${g.s=='t'?' · absensi terpisah':''}</div></div><div class=codes>${C.map(c=>`<button class="${a[g.id]==c?'on':''}" onclick="st('${g.id}','${c}')">${c}</button>`).join('')}</div>${['ib','i','s'].includes(a[g.id])?`<div style="width:100%">${ki(tgl,g.id)}</div>`:''}</div>`).join(''):'<p class=m>Belum ada guru. Tambahkan dulu di Pengaturan.</p>';
  return h+'<p class=m>1 hadir · p piket · ib izin tidak briefing · i izin · s sakit · 0 tanpa keterangan</p></div>'}
 function st(id,c){const a=D.abs[tgl]=D.abs[tgl]||{};if(a[id]==c)delete a[id];else a[id]=c;save();R()}
 function semua(){const a=D.abs[tgl]=D.abs[tgl]||{};D.guru.forEach(g=>{if(g.s!='t'&&!a[g.id])a[g.id]='1'});save();R()}
@@ -110,19 +130,127 @@ function csv(){const p=per(),ds=rng(p[0],p[1]),ef=ds.filter(eff).length,q=v=>'"'
   X.push([r+1,g.posisi,g.nama,...cs,f&&ef?Math.round(o['1']/ef*100)+'%':'-',...['p','ib','i','s','0'].map(k=>f?o[k]:'')].map(q))});
  dl('rekap_'+p[0]+'_'+p[1]+'.csv','text/csv','\ufeff'+X.map(r=>r.join(';')).join('\r\n'))}
 
+/* DOKUMEN */
+let dk='si';
+const tgs=d=>{const x=pd(d);return H[x.getDay()]+', '+x.getDate()+' '+B[x.getMonth()]+' '+x.getFullYear()},
+ki=(d,id)=>`<input class=ki placeholder="Alasan (kosong = Sakit/Izin)" value="${esc((D.ket[d]||{})[id]||'')}" onchange="sk('${d}','${id}',this.value)">`;
+function sk(d,id,v){const k=D.ket[d]=D.ket[d]||{};v.trim()?k[id]=v.trim():delete k[id];save()}
+function fp(a,b){const x=pd(a),y=pd(b),m=B[x.getMonth()],n=B[y.getMonth()],Y=y.getFullYear();
+ if(a==b)return x.getDate()+' '+n+' '+Y;
+ if(x.getFullYear()!=Y)return x.getDate()+' '+m+' '+x.getFullYear()+' – '+y.getDate()+' '+n+' '+Y;
+ if(x.getMonth()!=y.getMonth())return x.getDate()+' '+m+' – '+y.getDate()+' '+n+' '+Y;
+ return x.getDate()+' – '+y.getDate()+' '+n+' '+Y}
+function vD(){const p=per(),ds=rng(p[0],p[1]),cs=dk=='si'?['i','s']:['ib'],K=D.kop,sek=esc(K.sek||''),has=(d,g)=>cs.includes((D.abs[d]||{})[g.id]);
+ const rows=ds.filter(d=>jenis(d).t!='L'||D.guru.some(g=>has(d,g))).map(d=>({d,e:D.guru.filter(g=>has(d,g))}));
+ let t='<table><tr><th>NO</th><th>HARI/TANGGAL</th><th>NAMA PTK</th><th>ALASAN IZIN/SAKIT</th></tr>';
+ rows.forEach((r,i)=>{const n=r.e.length||1;
+  if(!r.e.length)t+=`<tr><td>${i+1}</td><td class=l>${tgs(r.d)}</td><td>-</td><td>-</td></tr>`;
+  else r.e.forEach((g,k)=>{const c=D.abs[r.d][g.id],al=(D.ket[r.d]||{})[g.id]||{s:'Sakit',i:'Izin',ib:'Izin tidak briefing'}[c];
+   t+=`<tr>${k?'':`<td rowspan=${n}>${i+1}</td><td class=l rowspan=${n}>${tgs(r.d)}</td>`}<td class=l>${esc(g.nama)}</td><td class=l><span class=np>${ki(r.d,g.id)}</span><span class=po>${esc(al)}</span></td></tr>`})});
+ const ag=[];ds.forEach((d,i)=>{const j=jenis(d);if(j.t!='A')return;const z=ag[ag.length-1];if(z&&z.l==j.l&&z.i==i-1){z.b=d;z.i=i}else ag.push({l:j.l,a:d,b:d,i})});
+ const dd=dk=='si'?['CATATAN SAKIT/IZIN','PENDIDIK DAN TENAGA KEPENDIDIKAN',sek]:['CATATAN IZIN TIDAK BRIEFING'];
+ return `<div class="card np">${perBox()}<div class=row><button class="${dk=='si'?'b':'b2'}" onclick="dk='si';R()">Sakit / Izin</button><button class="${dk=='ib'?'b':'b2'}" onclick="dk='ib';R()">Izin tidak briefing</button><button class=b2 onclick="window.print()">Cetak / simpan PDF</button></div>${K.ttd?`<label class=row><input type=checkbox ${K.ttdOff?'':'checked'} onchange="D.kop.ttdOff=!this.checked;save();R()"> Tampilkan tanda tangan di dokumen</label>`:''}<p class=m>Alasan bisa diketik langsung di tabel. Kop dan nama penandatangan diatur di Pengaturan.</p></div>
+<div class="card dok"><div class=kop>${K.logo?`<img src="${K.logo}">`:''}<div>${esc(K.l1||'')}<br>${esc(K.l2||'')}</div></div><div class=jd>${dd.filter(Boolean).map(x=>x+'<br>').join('')}PERIODE ${fp(p[0],p[1]).toUpperCase()}</div>${t}</table>${ag.length?`<div class=cat>Keterangan:<br>${ag.map(z=>fp(z.a,z.b)+': '+esc(z.l||'Agenda sekolah')).join('<br>')}</div>`:''}<div class=ttd>Kepala Sekolah<br>${sek}<div class=sp>${K.ttd&&!K.ttdOff?`<img src="${K.ttd}">`:''}</div><b><u>${esc(K.ks||'')}</u></b>${K.ni?`<br>${esc(K.ni)}`:''}</div></div>`}
+function kopC(){const K=D.kop,f=(i,h,v)=>`<div class=row><input id=${i} placeholder="${h}" value="${esc(v||'')}" style="width:100%"></div>`;
+ return `<div class=card><b>Kop dan penandatangan dokumen</b>${f('k1','Kop baris 1, mis. alamat',K.l1)}${f('k2','Kop baris 2',K.l2)}${f('k3','Nama sekolah (judul dan tanda tangan)',K.sek)}${f('k4','Nama Kepala Sekolah',K.ks)}${f('k5','Nomor induk, mis. NIY. 12345',K.ni)}<div class=row><span class=m>Logo kop:</span><input type=file accept="image/*" onchange="up(this.files[0],'logo',240)"><button class=b2 onclick="D.kop.logo='';save();R()">Hapus</button></div><div class=row><span class=m>Tanda tangan:</span><input type=file accept="image/*" onchange="up(this.files[0],'ttd',300)"><button class=b2 onclick="D.kop.ttd='';save();R()">Hapus</button></div><button class=b onclick="kopS()">Simpan kop</button></div>`}
+function kopS(){Object.assign(D.kop,{l1:$('#k1').value,l2:$('#k2').value,sek:$('#k3').value,ks:$('#k4').value,ni:$('#k5').value});save();alert('Kop tersimpan.')}
+function up(f,k,m){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.kop[k]=c.toDataURL('image/png');save();R()};im.src=r.result};r.readAsDataURL(f)}
+
+/* FORMAT TEKS */
+let lt=null;
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('fmt'))lt=e.target});
+function fm(k){const t=lt;if(!t||!document.contains(t))return alert('Ketuk dulu kotak isian yang ingin diformat.');
+ const v=t.value,a=t.selectionStart,b=t.selectionEnd;let x,y;
+ if(k=='b'||k=='i'){const m=k=='b'?'*':'_',z=v.slice(a,b);t.value=v.slice(0,a)+m+z+m+v.slice(b);x=a+1;y=a+1+z.length}
+ else{const s0=v.lastIndexOf('\n',a-1)+1;let e0=v.indexOf('\n',b);if(e0<0)e0=v.length;
+  const L=v.slice(s0,e0).split('\n'),re=/^\s*(?:-|o|\d+\.)\s+/,pf=i=>k=='p'?'- ':k=='s'?'    o ':(i+1)+'. ',
+  on=L.every((l,i)=>l.startsWith(pf(i))),N=L.map((l,i)=>on?l.replace(re,''):pf(i)+l.replace(re,'')).join('\n');
+  t.value=v.slice(0,s0)+N+v.slice(e0);x=s0;y=s0+N.length}
+ t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();t.setSelectionRange(x,y)}
+function kd(e){const t=e.target,kk=(e.key||'').toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(kk=='b'||kk=='i')){e.preventDefault();lt=t;fm(kk);return}
+ if(e.key!='Enter'||e.shiftKey||t.selectionStart!=t.selectionEnd)return;
+ const v=t.value,a=t.selectionStart,s0=v.lastIndexOf('\n',a-1)+1,m=v.slice(s0,a).match(/^(\s*(?:-|o|\d+\.)\s)(.*)$/);
+ if(!m)return;e.preventDefault();
+ if(!m[2].trim()){t.value=v.slice(0,s0)+v.slice(a);t.setSelectionRange(s0,s0)}
+ else{let q=m[1];const n=q.match(/^(\s*)(\d+)\.(\s)$/);if(n)q=n[1]+(+n[2]+1)+'.'+n[3];const ins='\n'+q;t.value=v.slice(0,a)+ins+v.slice(a);t.setSelectionRange(a+ins.length,a+ins.length)}
+ t.dispatchEvent(new Event('input',{bubbles:true}))}
+
+/* PEMBACAAN BUKU */
+function fixJ(){const j=D.nt.jenis.find(x=>x.id=='j2');if(j&&j.k===undefined&&j.nama=='Pembacaan buku'){j.k='buku';j.f=['Isi yang dibacakan']}}
+const pb=o=>{const r=[];(o||'').split('\n').forEach(l=>{const t=l.trim();if(!t)return;if(t.startsWith('- ')){if(r.length)r[r.length-1].s.push(t.slice(2).trim());else r.push({t:t.slice(2).trim(),s:[]})}else r.push({t,s:[]})});return r},
+fa=b=>{const r=[];pb(b.o).forEach(x=>x.s.length?x.s.forEach(y=>r.push({sj:x.t,td:y})):r.push({sj:x.t,td:''}));return r},
+rd=()=>{const S=new Set();Object.values(D.nt.not).forEach(n=>(n.seg||[]).forEach(g=>{if(g.bk)S.add(g.bk+'|'+(g.sj||'')+'|'+(g.td||''))}));return S};
+function lastBuku(){let r=null;Object.keys(D.nt.not).sort().forEach(d=>(D.nt.not[d].seg||[]).forEach(g=>{if(g.bk)r={d,g}}));return r}
+const nk=()=>{const l=lastBuku();return l?((+l.g.kl||0)%6)+1:1};
+function bukuC(g,i){const S=rd(),b=D.bk.find(x=>x.judul==g.bk),P=b?pb(b.o):[],sb=P.find(x=>x.t==g.sj),
+ dn=x=>(x.s.length?x.s.every(y=>S.has(g.bk+'|'+x.t+'|'+y)):S.has(g.bk+'|'+x.t+'|'))?'✓ ':'';
+ return `<div class=row><select onchange="bs(${i},'kl',this.value)">${[1,2,3,4,5,6].map(k=>`<option value=${k} ${k==g.kl?'selected':''}>Kelas ${k}</option>`).join('')}</select></div>
+<div class=row><select onchange="bs(${i},'bk',this.value)" style="flex:1"><option value="">Pilih buku</option>${D.bk.map(x=>`<option value="${esc(x.judul)}" ${x.judul==g.bk?'selected':''}>${esc(x.judul)}</option>`).join('')}</select></div>
+${P.length?`<div class=row><select onchange="bs(${i},'sj',this.value)" style="flex:1"><option value="">Pilih subjudul</option>${P.map(x=>`<option value="${esc(x.t)}" ${x.t==g.sj?'selected':''}>${dn(x)}${esc(x.t)}</option>`).join('')}</select></div>`:''}
+${sb&&sb.s.length?`<div class=row><select onchange="bs(${i},'td',this.value)" style="flex:1"><option value="">Pilih turunan</option>${sb.s.map(y=>`<option value="${esc(y)}" ${y==g.td?'selected':''}>${S.has(g.bk+'|'+sb.t+'|'+y)?'✓ ':''}${esc(y)}</option>`).join('')}</select></div>`:''}`}
+function bs(i,k,v){const g=nN(nd).seg[i];g[k]=v;if(k=='bk'){g.sj='';g.td=''}if(k=='sj')g.td='';save();R()}
+function bkC(){return `<div class=card><b>Daftar buku pembacaan</b><p class=m>Satu baris satu subjudul (mis. bab). Awali dengan "- " untuk turunannya (mis. subbab). Jika judul buku diganti, tanda ✓ untuk buku itu mulai dari awal.</p>${D.bk.map((x,i)=>`<div style="border-top:1px solid var(--l);padding-top:8px;margin-top:8px"><div class=row><input value="${esc(x.judul)}" placeholder="Judul buku" onchange="D.bk[${i}].judul=this.value;save()" style="flex:1"><button class=b2 onclick="bx(${i})">Hapus</button></div><textarea rows=6 style="width:100%" onchange="D.bk[${i}].o=this.value;save()">${esc(x.o||'')}</textarea></div>`).join('')}<div class=row style="margin-top:8px"><button class=b2 onclick="D.bk.push({id:uid(),judul:'Buku baru',o:''});save();R()">Tambah buku</button></div></div>`}
+function bx(i){if(confirm('Hapus buku ini dari daftar? Notulensi lama tidak berubah.')){D.bk.splice(i,1);save();R()}}
+function vB(){const td=iso(new Date()),a=D.abs[td]||{},gb=D.guru.filter(g=>g.s!='t'),f=gb.filter(g=>a[g.id]).length,L=lastBuku(),j=jenis(td);let r;
+ if(L){const g=L.g,b=D.bk.find(x=>x.judul==g.bk),it=b?fa(b):[],ix=it.findIndex(x=>x.sj==g.sj&&x.td==g.td),nx=ix>=0?it[ix+1]:null;
+  r=`<p>Terakhir membaca: <b>Kelas ${esc(g.kl||'?')}</b>${g.pem?' ('+esc(g.pem)+')':''}, ${nTgl(L.d)}<br>${esc(g.bk)}${g.sj?' › '+esc(g.sj):''}${g.td?' › '+esc(g.td):''}</p><p>Giliran berikutnya: <b>Kelas ${nk()}</b>${b&&ix>=0?'<br>Bagian selanjutnya: '+(nx?esc(nx.sj)+(nx.td?' › '+esc(nx.td):''):'buku ini sudah selesai dibacakan'):''}</p>`}
+ else r='<p class=m>Belum ada catatan pembacaan buku. Buat dari segmen pembacaan buku di menu Notulensi.</p>';
+ return `<div class=card><b>${nTgl(td)}</b>${j.t=='L'?'<div class=w style="margin-top:8px">Hari ini akhir pekan atau libur.</div>':''}<p>Kehadiran briefing: ${f} dari ${gb.length} guru sudah diisi.</p><div class=row><button class=b onclick="T=1;tgl='${td}';R()">Isi kehadiran</button><button class=b2 onclick="T=5;nd='${td}';R()">Notulensi hari ini</button></div></div><div class=card><b>Pembacaan buku</b>${r}</div>`}
+
+/* NOTULENSI */
+function NT0(){return{not:{},jenis:[{id:'j1',nama:'Tafsir',f:['Topik'],l:0},{id:'j2',nama:'Pembacaan buku',f:['Judul buku','Penulis','Ringkasan'],l:1},{id:'j3',nama:'Review buku',f:['Judul buku','Penulis','Sinopsis','Kelebihan','Pesan yang dipetik'],l:1}]}}
+const HN=['Minggu','Senin','Selasa','Rabu','Kamis',"Jum'at",'Sabtu'];
+let nd=iso(new Date()),qs='';
+const nTgl=d=>{const x=pd(d);return HN[x.getDay()]+', '+x.getDate()+' '+B[x.getMonth()]+' '+x.getFullYear()},
+nN=d=>D.nt.not[d]=D.nt.not[d]||{info:'',seg:[]},
+fl=g=>{const j=D.nt.jenis.find(x=>x.id==g.j);return j?j.f:Object.keys(g.v||{})},
+pvu=()=>{const e=$('#pv');if(e)e.textContent=nTxt(nd)};
+function nTxt(d){const n=D.nt.not[d]||{info:'',seg:[]},o=['*'+nTgl(d)+'*'];
+ const inf=(n.info||'').replace(/^\s*\n/,'').replace(/\s+$/,'');
+ if(inf.trim()){o.push('*INFORMASI*');o.push(...inf.split('\n').map(x=>x.replace(/\s+$/,'')))}
+ (n.seg||[]).forEach(g=>{const j=D.nt.jenis.find(x=>x.id==g.j),lb=j?j.l:1,h=(g.jd||'')+(g.pem?' – '+g.pem:'')+(g.kl?' (Kelas '+g.kl+')':''),b=[];
+  fl(g).forEach(f=>{const v=((g.v||{})[f]||'').trim();if(v)b.push(lb?f+': '+v:v)});
+  const pre=[];if(g.bk)pre.push('Judul buku: '+g.bk);if(g.sj)pre.push('Bagian: '+g.sj+(g.td?' – '+g.td:''));if(h||b.length||pre.length){o.push('');if(h)o.push('*'+h+'*');o.push(...pre,...b)}});
+ return o.join('\n')}
+function vN(){const n=D.nt.not[nd]||{info:'',seg:[]},J=D.nt.jenis;
+ return `<div class="card tb np"><div class=row style="margin:0;gap:6px"><b class=m>Format:</b><button class=b2 onclick="fm('b')"><b>B</b></button><button class=b2 onclick="fm('i')"><i>I</i></button><button class=b2 onclick="fm('p')">• Poin</button><button class=b2 onclick="fm('s')">o Sub</button><button class=b2 onclick="fm('n')">1. Nomor</button></div><div class=m style="margin-top:6px">Ketuk kotak isian, lalu ketuk tombol (atau Ctrl+B / Ctrl+I). Enter pada baris daftar otomatis melanjutkan poin atau nomor.</div></div>
+<div class=card><b>1. Tanggal dan informasi</b><div class=row style="margin:8px 0"><input type=date value="${nd}" onchange="nd=this.value||nd;R()"><b>${HN[pd(nd).getDay()]}</b></div><textarea class=fmt rows=9 style="width:100%" placeholder="Tulis informasi hari ini..." onkeydown="kd(event)" oninput="nN(nd).info=this.value;save();pvu()">${esc(n.info||'')}</textarea></div>
+<div class=card><b>2. Pembacaan buku / review buku</b>${(n.seg||[]).map(segC).join('')||'<p class=m>Belum ada segmen. Tambahkan di bawah.</p>'}<div class=row style="margin-top:10px"><select id=sj>${J.map(j=>`<option value="${j.id}">${esc(j.nama)}</option>`).join('')}</select><button class=b2 onclick="addS()">Tambah segmen</button></div></div>
+<div class=card><b>Hasil untuk grup</b><pre id=pv style="white-space:pre-wrap;font:inherit;margin:8px 0">${esc(nTxt(nd))}</pre><button class=b onclick="cp(nTxt(nd))">Salin untuk grup</button></div>`}
+function segC(g,i){const j=D.nt.jenis.find(x=>x.id==g.j);
+ return `<div class=sgc><div class=row><b style="flex:1">${esc(j?j.nama:'(jenis dihapus)')}</b><button class=b2 onclick="mvS(${i},-1)">↑</button><button class=b2 onclick="mvS(${i},1)">↓</button><button class=b2 onclick="rmS(${i})">✕</button></div>
+<div class=row><input placeholder="Judul segmen" value="${esc(g.jd||'')}" oninput="sg(${i},'jd',this.value)" style="flex:1"><input placeholder="Pemateri / pembaca" value="${esc(g.pem||'')}" oninput="sg(${i},'pem',this.value)" style="flex:1"></div>${j&&j.k=='buku'?bukuC(g,i):''}
+${fl(g).map((f,k)=>`<div class=m>${esc(f)}</div><textarea class=fmt style="width:100%" rows=4 onkeydown="kd(event)" oninput="sv(${i},${k},this.value)">${esc((g.v||{})[f]||'')}</textarea>`).join('')}</div>`}
+function sg(i,k,v){nN(nd).seg[i][k]=v;save();pvu()}
+function sv(i,k,v){const g=nN(nd).seg[i];(g.v=g.v||{})[fl(g)[k]]=v;save();pvu()}
+function addS(){const j=D.nt.jenis.find(x=>x.id==$('#sj').value);if(!j)return alert('Tambahkan jenis segmen dulu di Pengaturan.');nN(nd).seg.push(Object.assign({j:j.id,jd:j.nama,pem:'',v:{}},j.k=='buku'?{kl:String(nk()),bk:'',sj:'',td:''}:{}));save();R()}
+function mvS(i,d){const a=nN(nd).seg,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();R()}
+function rmS(i){if(confirm('Hapus segmen ini?')){nN(nd).seg.splice(i,1);save();R()}}
+function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Teks disalin. Tempel di grup.'),()=>fb(t));else fb(t)}
+function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert('Teks disalin. Tempel di grup.')}catch(e){alert('Gagal menyalin. Salin manual dari kotak hasil.')}a.remove()}
+function vW(){const q=qs.toLowerCase(),ks=Object.keys(D.nt.not).filter(d=>D.nt.not[d].info||D.nt.not[d].seg.length).filter(d=>nTxt(d).toLowerCase().includes(q)).sort().reverse();
+ return `<div class=card><input type=search placeholder="Cari kata, judul buku, pemateri..." value="${esc(qs)}" onchange="qs=this.value;R()" style="width:100%"></div>`+(ks.length?ks.map(d=>`<div class=card><b>${nTgl(d)}</b><div class=m style="white-space:pre-wrap">${esc(nTxt(d).split('\n').slice(1,5).join('\n'))}</div><div class=row style="margin-top:8px"><button class=b2 onclick="nd='${d}';T=5;R()">Buka</button><button class=b2 onclick="dup('${d}')">Jadikan dasar hari ini</button><button class=b2 onclick="cp(nTxt('${d}'))">Salin</button><button class=b2 onclick="delN('${d}')">Hapus</button></div></div>`).join(''):'<div class=card><p class=m>Belum ada notulensi yang cocok.</p></div>')}
+function dup(d){const t=iso(new Date()),e=D.nt.not[t];if(e&&(e.info||e.seg.length)&&!confirm('Notulensi hari ini sudah ada. Timpa?'))return;D.nt.not[t]=JSON.parse(JSON.stringify(D.nt.not[d]));nd=t;T=5;save();R()}
+function delN(d){if(confirm('Hapus notulensi tanggal ini?')){delete D.nt.not[d];save();R()}}
+function jenC(){return `<div class=card><b>Jenis segmen notulensi</b><p class=m>Tiap jenis punya kolom isian sendiri, satu kolom per baris. Jika nama kolom diganti, isian lama pada kolom itu tidak tampil lagi.</p>${D.nt.jenis.map((j,i)=>`<div style="border-top:1px solid var(--l);padding-top:8px;margin-top:8px"><div class=row><input value="${esc(j.nama)}" onchange="jn(${i},'nama',this.value)" style="flex:1"><button class=b2 onclick="jx(${i})">Hapus</button></div><textarea rows=4 style="width:100%" onchange="jn(${i},'f',this.value)">${esc(j.f.join('\n'))}</textarea><label class=m><input type=checkbox ${j.l?'checked':''} onchange="jn(${i},'l',this.checked)"> Tulis nama kolom di teks salinan</label><label class=m style="display:block"><input type=checkbox ${j.k=='buku'?'checked':''} onchange="jn(${i},'k',this.checked)"> Jenis pembacaan buku (pilih dari Daftar buku)</label></div>`).join('')}<div class=row style="margin-top:8px"><button class=b2 onclick="jt()">Tambah jenis</button></div></div>`}
+function jn(i,k,v){const j=D.nt.jenis[i];j[k]=k=='f'?v.split('\n').map(x=>x.trim()).filter(Boolean):k=='l'?(v?1:0):k=='k'?(v?'buku':''):v;save()}
+function jt(){D.nt.jenis.push({id:uid(),nama:'Jenis baru',f:['Isi'],l:0});save();R()}
+function jx(i){if(confirm('Hapus jenis ini? Segmen lama yang memakainya tetap tersimpan.')){D.nt.jenis.splice(i,1);save();R()}}
+
 /* PENGATURAN */
 function vS(){return `<div class=card><b>Judul rekap</b><div class=row><input value="${esc(D.judul)}" onchange="D.judul=this.value;save()" style="flex:1"></div></div>
 <div class=card><b>Tambah guru</b><div class=row><input id=gp placeholder="Posisi, mis. SD 1A"><input id=gn placeholder="Nama"><select id=gs><option value=b>Berdasar briefing</option><option value=t>Absensi terpisah</option></select><button class=b onclick="addG()">Tambah</button></div>
 <p class=m>Atau tempel banyak sekaligus, satu baris satu guru, format: Posisi | Nama</p><textarea id=gb rows=4 style="width:100%"></textarea><div class=row><button class=b2 onclick="bulk()">Tambah dari daftar</button></div></div>
 <div class=card>${D.guru.map((g,i)=>`<div class=g><div><b>${esc(g.nama)}</b><div class=m>${esc(g.posisi)}</div></div><div class=codes><button onclick="mv(${i},-1)">↑</button><button onclick="mv(${i},1)">↓</button><button onclick="tg('${g.id}')">${g.s=='t'?'Terpisah':'Briefing'}</button><button onclick="rm('${g.id}')">✕</button></div></div>`).join('')||'<p class=m>Belum ada guru.</p>'}</div>
-<div class=card><b>Cadangan data</b><p class=m>Data hanya tersimpan di browser perangkat ini. Ekspor cadangan secara rutin.</p><div class=row><button class=b onclick="bk()">Ekspor cadangan</button><input type=file accept=".json" onchange="imp(this.files[0])"></div></div>`}
+${bkC()}${jenC()}${kopC()}<div class=card><b>Cadangan data</b><p class=m>Data hanya tersimpan di browser perangkat ini. Ekspor cadangan secara rutin.</p><div class=row><button class=b onclick="bk()">Ekspor cadangan</button><input type=file accept=".json" onchange="imp(this.files[0])"></div></div>`}
 function addG(){const n=$('#gn').value.trim();if(!n)return alert('Isi nama guru dulu.');D.guru.push({id:uid(),nama:n,posisi:$('#gp').value.trim(),s:$('#gs').value});save();R()}
 function bulk(){$('#gb').value.split('\n').forEach(l=>{const a=l.split(/[|;\t]/).map(x=>x.trim()),n=a.length>1?a[1]:a[0];if(n)D.guru.push({id:uid(),nama:n,posisi:a.length>1?a[0]:'',s:'b'})});save();R()}
 const mv=(i,d)=>{const j=i+d;if(j<0||j>=D.guru.length)return;[D.guru[i],D.guru[j]]=[D.guru[j],D.guru[i]];save();R()};
 const tg=id=>{const g=D.guru.find(x=>x.id==id);g.s=g.s=='t'?'b':'t';save();R()};
 const rm=id=>{if(confirm('Hapus guru ini beserta data absennya?')){D.guru=D.guru.filter(g=>g.id!=id);Object.values(D.abs).forEach(a=>delete a[id]);save();R()}};
 const bk=()=>dl('cadangan_absensi_'+iso(new Date())+'.json','application/json',JSON.stringify(D));
-function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.guru))throw 0;if(confirm('Ganti semua data dengan cadangan ini?')){D=x;D.hari=D.hari||[];D.abs=D.abs||{};D.per=D.per||{};save();R()}}catch(e){alert('File cadangan tidak valid.')}};r.readAsText(f)}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.guru))throw 0;if(confirm('Ganti semua data dengan cadangan ini?')){D=x;D.hari=D.hari||[];D.abs=D.abs||{};D.per=D.per||{};D.ket=D.ket||{};D.kop=D.kop||{};D.nt=D.nt||NT0();D.bk=D.bk||[];fixJ();save();R()}}catch(e){alert('File cadangan tidak valid.')}};r.readAsText(f)}
 
 R();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
