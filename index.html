@@ -47,7 +47,7 @@ td.l{text-align:left;white-space:nowrap}
 .kop img{height:64px}
 .jd{text-align:center;font-weight:700;margin:6px 0 10px}
 .ttd{margin:18px 0 0 auto;width:220px;text-align:center}.sp{height:64px}.sp img{height:64px;max-width:100%}
-.cat{margin-top:10px}.sgc{border:1px solid var(--l);border-radius:8px;padding:10px;margin-top:10px}.tb{position:sticky;top:55px;z-index:4}.ki{width:100%;margin-top:6px}.po{display:none}
+.cat{margin-top:10px}.pot{margin:6px 0}.pr{display:block;padding:6px 0;border-bottom:1px solid var(--l);font-size:13px}.sgc{border:1px solid var(--l);border-radius:8px;padding:10px;margin-top:10px}.tb{position:sticky;top:55px;z-index:4}.ki{width:100%;margin-top:6px}.po{display:none}
 </style><style id=pg></style></head><body>
 <header><button id=hb onclick="tm()" aria-label="Menu" aria-expanded="false"><svg class=i viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span id=ht>Absensi Briefing Guru</span></header><div id=ov onclick="tm(0)"></div><aside id=dr aria-label="Menu"></aside><main id="m"></main>
 <script>
@@ -183,18 +183,44 @@ fa=b=>{const r=[];pb(b.o).forEach(x=>x.s.length?x.s.forEach(y=>r.push({sj:x.t,td
 rd=()=>{const S=new Set();Object.values(D.nt.not).forEach(n=>(n.seg||[]).forEach(g=>{if(g.bk)S.add(g.bk+'|'+(g.sj||'')+'|'+(g.td||''))}));return S};
 function lastBuku(){let r=null;Object.keys(D.nt.not).sort().forEach(d=>(D.nt.not[d].seg||[]).forEach(g=>{if(g.bk)r={d,g}}));return r}
 const nk=()=>{const l=lastBuku();return l?((+l.g.kl||0)%6)+1:1};
+const pu={},bi={},
+sepOf=t=>/\n\s*\n/.test(t)?'\n\n':'\n',
+par=t=>(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split('\n')).map(x=>x.trim()).filter(Boolean),
+isiOf=(bk,sj,td)=>{const b=D.bk.find(x=>x.judul==bk);return b&&b.c?b.c[sj+'|'+td]||'':''};
+function rdp(bk,sj,td,ex){const S=new Set();Object.values(D.nt.not).forEach(n=>(n.seg||[]).forEach(g=>{if(g!==ex&&g.bk==bk&&(g.sj||'')==sj&&(g.td||'')==td)(g.rp||[]).forEach(i=>S.add(i))}));return S}
+function setIsi(g){const f=fl(g)[0],t=isiOf(g.bk,g.sj||'',g.td||''),P=par(t);if(!f)return;(g.v=g.v||{})[f]=(g.rp||[]).slice().sort((a,b)=>a-b).map(i=>P[i]).join(sepOf(t))}
+function ap(g){const P=par(isiOf(g.bk,g.sj||'',g.td||''));if(!P.length)return;const S=rdp(g.bk,g.sj||'',g.td||'',g),u=P.map((_,i)=>i).filter(i=>!S.has(i));g.rp=u.length?u:P.map((_,i)=>i);setIsi(g)}
+function nextPos(L,ex){const b=L&&D.bk.find(x=>x.judul==L.g.bk)||D.bk[0];if(!b)return null;
+ const it=fa(b);if(!it.length)return{b,sj:'',td:'',s:'kosong'};
+ const ix=L&&b.judul==L.g.bk?it.findIndex(x=>x.sj==L.g.sj&&x.td==L.g.td):-1;
+ if(ix<0)return{b,sj:it[0].sj,td:it[0].td,s:'mulai'};
+ const c=it[ix],P=par(isiOf(b.judul,c.sj,c.td)),S=rdp(b.judul,c.sj,c.td,ex),r=P.filter((_,i)=>!S.has(i)).length;
+ if(r)return{b,sj:c.sj,td:c.td,s:'lanjut',r};
+ const n=it[ix+1];return n?{b,sj:n.sj,td:n.td,s:'baru'}:{b,sj:'',td:'',s:'selesai'}}
+function auto(g){const p=nextPos(lastBuku(),g);if(!p)return;g.bk=p.b.judul;g.sj=p.sj;g.td=p.td;if(p.sj)ap(g)}
+function tp(i,k,on){const g=nN(nd).seg[i],s=new Set(g.rp||[]);on?s.add(k):s.delete(k);g.rp=[...s].sort((a,b)=>a-b);setIsi(g);save();R()}
+function tpa(i,all){const g=nN(nd).seg[i],P=par(isiOf(g.bk,g.sj||'',g.td||''));g.rp=all?P.map((_,k)=>k):[];setIsi(g);save();R()}
 function bukuC(g,i){const S=rd(),b=D.bk.find(x=>x.judul==g.bk),P=b?pb(b.o):[],sb=P.find(x=>x.t==g.sj),
- dn=x=>(x.s.length?x.s.every(y=>S.has(g.bk+'|'+x.t+'|'+y)):S.has(g.bk+'|'+x.t+'|'))?'✓ ':'';
+ dn=x=>(x.s.length?x.s.every(y=>S.has(g.bk+'|'+x.t+'|'+y)):S.has(g.bk+'|'+x.t+'|'))?'✓ ':'',
+ Q=par(isiOf(g.bk,g.sj||'',g.td||'')),R0=rdp(g.bk,g.sj||'',g.td||'',g),k0=nd+'#'+i,
+ pot=Q.length?`<div class=row><button class=b2 onclick="pu['${k0}']=!pu['${k0}'];R()">Pilih potongan (${(g.rp||[]).length}/${Q.length} paragraf)</button></div>`+(pu[k0]?`<div class=pot>${Q.map((t,k)=>`<label class=pr><input type=checkbox ${(g.rp||[]).includes(k)?'checked':''} onchange="tp(${i},${k},this.checked)"> ${R0.has(k)?'✓ ':''}${esc(t.length>90?t.slice(0,90)+'…':t)}</label>`).join('')}<div class=row style="margin-top:6px"><button class=b2 onclick="tpa(${i},1)">Pilih semua</button><button class=b2 onclick="tpa(${i},0)">Kosongkan</button></div></div>`:''):'';
  return `<div class=row><select onchange="bs(${i},'kl',this.value)">${[1,2,3,4,5,6].map(k=>`<option value=${k} ${k==g.kl?'selected':''}>Kelas ${k}</option>`).join('')}</select></div>
 <div class=row><select onchange="bs(${i},'bk',this.value)" style="flex:1"><option value="">Pilih buku</option>${D.bk.map(x=>`<option value="${esc(x.judul)}" ${x.judul==g.bk?'selected':''}>${esc(x.judul)}</option>`).join('')}</select></div>
 ${P.length?`<div class=row><select onchange="bs(${i},'sj',this.value)" style="flex:1"><option value="">Pilih subjudul</option>${P.map(x=>`<option value="${esc(x.t)}" ${x.t==g.sj?'selected':''}>${dn(x)}${esc(x.t)}</option>`).join('')}</select></div>`:''}
-${sb&&sb.s.length?`<div class=row><select onchange="bs(${i},'td',this.value)" style="flex:1"><option value="">Pilih turunan</option>${sb.s.map(y=>`<option value="${esc(y)}" ${y==g.td?'selected':''}>${S.has(g.bk+'|'+sb.t+'|'+y)?'✓ ':''}${esc(y)}</option>`).join('')}</select></div>`:''}`}
-function bs(i,k,v){const g=nN(nd).seg[i];g[k]=v;if(k=='bk'){g.sj='';g.td=''}if(k=='sj')g.td='';save();R()}
-function bkC(){return `<div class=card><b>Daftar buku pembacaan</b><p class=m>Satu baris satu subjudul (mis. bab). Awali dengan "- " untuk turunannya (mis. subbab). Jika judul buku diganti, tanda ✓ untuk buku itu mulai dari awal.</p>${D.bk.map((x,i)=>`<div style="border-top:1px solid var(--l);padding-top:8px;margin-top:8px"><div class=row><input value="${esc(x.judul)}" placeholder="Judul buku" onchange="D.bk[${i}].judul=this.value;save()" style="flex:1"><button class=b2 onclick="bx(${i})">Hapus</button></div><textarea rows=6 style="width:100%" onchange="D.bk[${i}].o=this.value;save()">${esc(x.o||'')}</textarea></div>`).join('')}<div class=row style="margin-top:8px"><button class=b2 onclick="D.bk.push({id:uid(),judul:'Buku baru',o:''});save();R()">Tambah buku</button></div></div>`}
+${sb&&sb.s.length?`<div class=row><select onchange="bs(${i},'td',this.value)" style="flex:1"><option value="">Pilih turunan</option>${sb.s.map(y=>`<option value="${esc(y)}" ${y==g.td?'selected':''}>${S.has(g.bk+'|'+sb.t+'|'+y)?'✓ ':''}${esc(y)}</option>`).join('')}</select></div>`:''}${pot}`}
+function bs(i,k,v){const g=nN(nd).seg[i];g[k]=v;if(k=='bk'){g.sj='';g.td=''}if(k=='sj')g.td='';
+ if(k!='kl'&&g.sj){const sb=pb((D.bk.find(x=>x.judul==g.bk)||{}).o).find(x=>x.t==g.sj),cur=((g.v||{})[fl(g)[0]]||'').trim();
+  if(sb&&(!sb.s.length||g.td)&&par(isiOf(g.bk,g.sj,g.td||'')).length&&(!cur||confirm('Ganti isi dengan catatan bagian ini?')))ap(g)}
+ save();R()}
+function bkC(){return `<div class=card><b>Daftar buku pembacaan</b><p class=m>Satu baris satu subjudul (mis. bab). Awali dengan "- " untuk turunannya (mis. subbab). Setelah itu, tempel catatan isi tiap bagian di kotak di bawahnya (satu paragraf per baris). Tanda • berarti catatan bagian itu sudah terisi. Jika judul buku diganti, tanda ✓ untuk buku itu mulai dari awal.</p>${D.bk.map((x,i)=>{const lv=fa(x),ix=Math.min(bi[i]||0,Math.max(lv.length-1,0)),l=lv[ix];
+ return `<div style="border-top:1px solid var(--l);padding-top:8px;margin-top:8px"><div class=row><input value="${esc(x.judul)}" placeholder="Judul buku" onchange="D.bk[${i}].judul=this.value;save()" style="flex:1"><button class=b2 onclick="bx(${i})">Hapus</button></div><textarea rows=6 style="width:100%" onchange="D.bk[${i}].o=this.value;save();R()">${esc(x.o||'')}</textarea>
+${lv.length?`<div class=row style="margin-top:8px"><span class=m>Isi bagian:</span><select onchange="bi[${i}]=+this.value;R()" style="flex:1">${lv.map((q,k)=>`<option value=${k} ${k==ix?'selected':''}>${isiOf(x.judul,q.sj,q.td)?'• ':''}${esc(q.sj+(q.td?' › '+q.td:''))}</option>`).join('')}</select></div><textarea rows=7 style="width:100%" placeholder="Tempel catatan isi bagian ini" onchange="sc(${i},${ix},this.value)">${esc(isiOf(x.judul,l.sj,l.td))}</textarea>`:'<p class=m>Isi daftar subjudul dulu untuk mengisi catatan.</p>'}</div>`}).join('')}<div class=row style="margin-top:8px"><button class=b2 onclick="D.bk.push({id:uid(),judul:'Buku baru',o:''});save();R()">Tambah buku</button></div></div>`}
+function sc(i,k,v){const x=D.bk[i],q=fa(x)[k];(x.c=x.c||{})[q.sj+'|'+q.td]=v;save();R()}
 function bx(i){if(confirm('Hapus buku ini dari daftar? Notulensi lama tidak berubah.')){D.bk.splice(i,1);save();R()}}
-function vB(){const td=iso(new Date()),a=D.abs[td]||{},gb=D.guru.filter(g=>g.s!='t'),f=gb.filter(g=>a[g.id]).length,L=lastBuku(),j=jenis(td);let r;
- if(L){const g=L.g,b=D.bk.find(x=>x.judul==g.bk),it=b?fa(b):[],ix=it.findIndex(x=>x.sj==g.sj&&x.td==g.td),nx=ix>=0?it[ix+1]:null;
-  r=`<p>Terakhir membaca: <b>Kelas ${esc(g.kl||'?')}</b>${g.pem?' ('+esc(g.pem)+')':''}, ${nTgl(L.d)}<br>${esc(g.bk)}${g.sj?' › '+esc(g.sj):''}${g.td?' › '+esc(g.td):''}</p><p>Giliran berikutnya: <b>Kelas ${nk()}</b>${b&&ix>=0?'<br>Bagian selanjutnya: '+(nx?esc(nx.sj)+(nx.td?' › '+esc(nx.td):''):'buku ini sudah selesai dibacakan'):''}</p>`}
+function vB(){const td=iso(new Date()),a=D.abs[td]||{},gb=D.guru.filter(g=>g.s!='t'),f=gb.filter(g=>a[g.id]).length,L=lastBuku(),j=jenis(td),p=nextPos(L);let r;
+ if(L){const g=L.g,bg=x=>esc(x.sj)+(x.td?' › '+esc(x.td):''),
+  nx=!p||p.s=='kosong'?'':p.s=='selesai'?'<br>Buku ini sudah selesai dibacakan.':p.s=='lanjut'?'<br>Lanjutan: '+bg(p)+' (sisa '+p.r+' paragraf)':'<br>Bagian selanjutnya: '+bg(p);
+  r=`<p>Terakhir membaca: <b>Kelas ${esc(g.kl||'?')}</b>${g.pem?' ('+esc(g.pem)+')':''}, ${nTgl(L.d)}<br>${esc(g.bk)}${g.sj?' › '+esc(g.sj):''}${g.td?' › '+esc(g.td):''}</p><p>Giliran berikutnya: <b>Kelas ${nk()}</b>${nx}</p>`}
  else r='<p class=m>Belum ada catatan pembacaan buku. Buat dari segmen pembacaan buku di menu Notulensi.</p>';
  return `<div class=card><b>${nTgl(td)}</b>${j.t=='L'?'<div class=w style="margin-top:8px">Hari ini akhir pekan atau libur.</div>':''}<p>Kehadiran briefing: ${f} dari ${gb.length} guru sudah diisi.</p><div class=row><button class=b onclick="T=1;tgl='${td}';R()">Isi kehadiran</button><button class=b2 onclick="T=5;nd='${td}';R()">Notulensi hari ini</button></div></div><div class=card><b>Pembacaan buku</b>${r}</div>`}
 
@@ -224,7 +250,10 @@ function segC(g,i){const j=D.nt.jenis.find(x=>x.id==g.j);
 ${fl(g).map((f,k)=>`<div class=m>${esc(f)}</div><textarea class=fmt style="width:100%" rows=4 onkeydown="kd(event)" oninput="sv(${i},${k},this.value)">${esc((g.v||{})[f]||'')}</textarea>`).join('')}</div>`}
 function sg(i,k,v){nN(nd).seg[i][k]=v;save();pvu()}
 function sv(i,k,v){const g=nN(nd).seg[i];(g.v=g.v||{})[fl(g)[k]]=v;save();pvu()}
-function addS(){const j=D.nt.jenis.find(x=>x.id==$('#sj').value);if(!j)return alert('Tambahkan jenis segmen dulu di Pengaturan.');nN(nd).seg.push(Object.assign({j:j.id,jd:j.nama,pem:'',v:{}},j.k=='buku'?{kl:String(nk()),bk:'',sj:'',td:''}:{}));save();R()}
+function addS(){const j=D.nt.jenis.find(x=>x.id==$('#sj').value);if(!j)return alert('Tambahkan jenis segmen dulu di Pengaturan.');
+ const g=Object.assign({j:j.id,jd:j.nama,pem:'',v:{}},j.k=='buku'?{kl:String(nk()),bk:'',sj:'',td:''}:{});
+ if(j.k=='buku')auto(g);
+ nN(nd).seg.push(g);save();R()}
 function mvS(i,d){const a=nN(nd).seg,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();R()}
 function rmS(i){if(confirm('Hapus segmen ini?')){nN(nd).seg.splice(i,1);save();R()}}
 function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Teks disalin. Tempel di grup.'),()=>fb(t));else fb(t)}
