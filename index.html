@@ -134,6 +134,16 @@ main.go>*:nth-child(2){animation-delay:.05s}main.go>*:nth-child(3){animation-del
 .tr{display:flex;align-items:baseline;gap:6px;font-size:14px;line-height:1.7}
 .tn{width:28px;flex:none}.tx{max-width:78%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tl{flex:1;border-bottom:1px dotted #777;min-width:10px;transform:translateY(-3px)}.tpn{flex:none;min-width:22px;text-align:right}
 @media print{.caps{display:none!important}.prev{zoom:1!important}.sheet{box-shadow:none;margin:0}.sheet:last-child{break-after:auto;page-break-after:auto}main{padding:0!important}}
+
+.cvr{justify-content:center;align-items:center;text-align:center;gap:0}
+.cvt{font-size:38px;font-weight:700;line-height:1.2;margin:0;padding-bottom:20px;position:relative}
+.cvt:after{content:"";display:block;width:90px;height:3px;background:#333;margin:20px auto 0}
+.cvs{font-size:22px;margin-top:14px}
+.tg1{font-size:16px;font-weight:700;margin:16px 0 4px;border-bottom:2px solid #333;padding-bottom:2px}
+.tg2{font-weight:700;font-style:italic;margin:10px 0 2px}
+.tx{max-width:56%}
+.tdt{flex:none;font-size:12.5px;color:#444;margin-left:8px;min-width:92px;text-align:right}
+.rvb ul,.rvb ol{margin:2px 0;padding-left:22px}.rvb ul ul{list-style:circle}.rvb div{min-height:1.2em}
 </style><style id=pg></style></head><body>
 <header><button id=hb onclick="tm()" aria-label="Menu" aria-expanded="false"><svg class=i viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span id=ht>Absensi Briefing Guru</span></header><div id=ov onclick="tm(0)"></div><aside id=dr aria-label="Menu"></aside><main id="m"></main>
 <script>
@@ -382,37 +392,50 @@ function jx(i){if(confirm('Hapus jenis ini? Segmen lama yang memakainya tetap te
 function R(a){R0(a);if(T==6&&rvt=='bundel')rvPost()}
 let rvd=null,rvt='daftar';
 const tglS=d=>{const x=pd(d);return x.getDate()+' '+B[x.getMonth()]+' '+x.getFullYear()},
-rvper=()=>{const n=new Date(),y=n.getFullYear(),g=n.getMonth()<6;return[D.rvp.f||(y+(g?'-01-01':'-07-01')),D.rvp.t||(y+(g?'-06-30':'-12-31'))]};
+rvper=()=>{if(D.rvp.all){const d=D.rv.map(x=>x.tgl).filter(Boolean).sort();return[d[0]||iso(new Date()),d[d.length-1]||iso(new Date())]}const n=new Date(),y=n.getFullYear(),g=n.getMonth()<6;return[D.rvp.f||(y+(g?'-01-01':'-07-01')),D.rvp.t||(y+(g?'-06-30':'-12-31'))]};
 function rsz(f,m,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(f)}
-function rvGroups(){const [f,t]=rvper(),m={};D.rv.filter(x=>x.tgl>=f&&x.tgl<=t).forEach(x=>{const k=(x.nama||'(tanpa nama)').trim();(m[k]=m[k]||[]).push(x)});
- return Object.keys(m).sort((a,b)=>a.localeCompare(b,'id')).map(k=>({nama:k,it:m[k].sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:0)}))}
-function rvNew(){rvd={id:uid(),nama:'',tgl:iso(new Date()),judul:'',penulis:'',catatan:'',cover:'',isNew:1};R()}
+const pn=x=>{const t=(x.penulis||'').trim();return t&&t!='-'?t:''},
+taOf=d=>{const x=pd(d),y=x.getFullYear(),h=x.getMonth()>=6;return{ta:h?y+'/'+(y+1):(y-1)+'/'+y,sm:h?'Ganjil':'Genap',k:(h?y:y-1)+(h?'1':'2')}},
+byD=(a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:0,
+cnm0=()=>{const m={};D.rv.slice().sort(byD).forEach(x=>{const k=(x.nama||'').trim().replace(/\s+/g,' ');if(k&&!m[k.toLowerCase()])m[k.toLowerCase()]=k});return m},
+nrm=x=>{const k=(x.nama||'(tanpa nama)').trim().replace(/\s+/g,' ');return cnm[k.toLowerCase()]||k};
+let cnm={};
+function rvGroups(){cnm=cnm0();const [f,t]=rvper(),m={};D.rv.filter(x=>x.tgl>=f&&x.tgl<=t).forEach(x=>{const k=nrm(x),kk=k.toLowerCase();(m[kk]=m[kk]||{nama:k,it:[]}).it.push(x)});
+ return Object.values(m).sort((a,b)=>a.nama.localeCompare(b.nama,'id')).map(g=>({nama:g.nama,it:g.it.sort(byD)}))}
+function rvSecs(){cnm=cnm0();const [f,t]=rvper(),S={};D.rv.filter(x=>x.tgl>=f&&x.tgl<=t).forEach(x=>{const o=taOf(x.tgl),e=S[o.k]=S[o.k]||{ta:o.ta,sm:o.sm,m:{}},k=nrm(x),kk=k.toLowerCase();(e.m[kk]=e.m[kk]||{nama:k,it:[]}).it.push(x)});
+ return Object.keys(S).sort().map(k=>({ta:S[k].ta,sm:S[k].sm,gs:Object.values(S[k].m).sort((a,b)=>a.nama.localeCompare(b.nama,'id')).map(g=>({nama:g.nama,it:g.it.sort(byD)}))}))}
+function rvNew(nama){rvd={id:uid(),nama:nama||'',tgl:iso(new Date()),judul:'',penulis:'',catatan:'',cover:'',isNew:1};R()}
+function rvNewG(i){const g=rvGroups()[i];rvNew(g?g.nama:'')}
 function rvEdit(id){rvd=Object.assign({},D.rv.find(x=>x.id==id));R()}
 function rvSave(){if(!rvd.nama.trim())return alert('Isi nama guru yang mereview dulu.');if(!rvd.judul.trim())return alert('Isi judul buku dulu.');
  const o=Object.assign({},rvd);delete o.isNew;const i=D.rv.findIndex(x=>x.id==o.id);if(i<0)D.rv.push(o);else D.rv[i]=o;save();rvd=null;tt('Review tersimpan ✓');R()}
 function rvDel(id){if(confirm('Hapus review ini?')){D.rv=D.rv.filter(x=>x.id!=id);save();R()}}
 function rvCv(f){if(f)rsz(f,600,u=>{rvd.cover=u;R()})}
+const fmtBar=()=>`<div class="card tb np"><div class=row style="margin:0;gap:6px"><b class=m>Format:</b><button class=b2 onmousedown="event.preventDefault()" onclick="fm('b')"><b>B</b></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('i')"><i>I</i></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('p')">• Poin</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('s')">o Sub</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('n')">1. Nomor</button></div><div class=m style="margin-top:6px">Ketuk kotak catatan, lalu ketuk tombol format. Enter pada daftar otomatis melanjutkan poin atau nomor.</div></div>`;
 function rvForm(){const d=rvd;
- return `<div class=card><b style="font-size:17px">${d.isNew?'Review baru':'Ubah review'}</b>
+ return fmtBar()+`<div class=card><b style="font-size:17px">${d.isNew?'Review baru':'Ubah review'}</b>
 <div class=row style="margin-top:10px"><input list=gl placeholder="Nama guru" value="${esc(d.nama)}" oninput="rvd.nama=this.value" style="flex:1;min-width:180px"><datalist id=gl>${D.guru.map(g=>`<option value="${esc(g.nama)}">`).join('')}</datalist><input type=date value="${d.tgl}" onchange="rvd.tgl=this.value||rvd.tgl"></div>
 <div class=row><input placeholder="Judul buku" value="${esc(d.judul)}" oninput="rvd.judul=this.value" style="flex:1;min-width:200px"></div>
 <div class=row><input placeholder="Penulis" value="${esc(d.penulis)}" oninput="rvd.penulis=this.value" style="flex:1;min-width:200px"></div>
-<div class=m>Catatan / ulasan</div><textarea rows=8 style="width:100%" oninput="rvd.catatan=this.value">${esc(d.catatan)}</textarea>
+<div class=m style="margin-bottom:4px">Catatan / ulasan</div><div class="fmt ce" style="min-height:170px" contenteditable=true onkeydown="kdc(event)" onpaste="pst(event)" oninput="rvd.catatan=toWA(this)">${fromWA(d.catatan)}</div>
 <div class=row style="margin-top:10px">${d.cover?`<img src="${d.cover}" style="height:90px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25)">`:''}<label class=b2 style="cursor:pointer">${ic('image')} ${d.cover?'Ganti cover':'Unggah cover'}<input type=file accept="image/*" hidden onchange="rvCv(this.files[0])"></label>${d.cover?`<button class=b2 onclick="rvd.cover='';R()">${ic('trash')} Hapus cover</button>`:''}</div>
 <div class=row style="margin-top:6px"><button class=b onclick="rvSave()">${ic('save')} Simpan review</button><button class=b2 onclick="rvd=null;R()">Batal</button></div></div>`}
-function rvBar(){const p=rvper();return `<div class=card><div class=row><input type=date value="${p[0]}" onchange="D.rvp.f=this.value||D.rvp.f;save();R()"><span>s/d</span><input type=date value="${p[1]}" onchange="D.rvp.t=this.value||D.rvp.t;save();R()"></div><div class=row style="margin:0"><button class=b2 onclick="D.rvp={};save();R()">Semester ini</button></div></div>`}
+function rvSet(i,v){const p=rvper();p[i]=v||p[i];D.rvp={f:p[0],t:p[1]};save();R()}
+function rvTA(){const n=new Date(),y=n.getFullYear()-(n.getMonth()<6?1:0);D.rvp={f:y+'-07-01',t:(y+1)+'-06-30'};save();R()}
+function rvBar(){const p=rvper();return `<div class=card><div class=row><input type=date value="${p[0]}" onchange="rvSet(0,this.value)"><span>s/d</span><input type=date value="${p[1]}" onchange="rvSet(1,this.value)"></div><div class=row style="margin:0"><button class=b2 onclick="D.rvp={};save();R()">Semester ini</button><button class=b2 onclick="rvTA()">Tahun ajaran ini</button><button class=b2 onclick="D.rvp={all:1};save();R()">Semua</button></div></div>`}
 function rvDaftar(){if(rvd)return rvForm();const G=rvGroups();
- return rvBar()+`<div class=row><button class=b onclick="rvNew()">${ic('plus')} Tambah review</button></div>`+(G.length?G.map(g=>`<div class=card><div class=ch2>${ic('users')}<b>${esc(g.nama)}</b><span class=m>· ${g.it.length} judul</span></div>${g.it.map(x=>`<div class=g style="flex-wrap:nowrap;align-items:flex-start"><div style="display:flex;gap:10px">${x.cover?`<img src="${x.cover}" style="width:48px;height:66px;object-fit:cover;border-radius:6px;flex:none">`:`<div class=nocvs>${ic('book')}</div>`}<div><b>${esc(x.judul)}</b><div class=m>${esc(x.penulis||'-')} · ${tglS(x.tgl)}</div></div></div><div class=codes><button onclick="rvEdit('${x.id}')">${ic('edit')}</button><button onclick="rvDel('${x.id}')">${ic('trash')}</button></div></div>`).join('')}</div>`).join(''):`<div class=card><div class=empty>${ic('book')}<b>Belum ada review pada periode ini</b><div class=m>Ketuk Tambah review, atau ubah periode di atas.</div></div></div>`)}
-function rvBundel(){const G=rvGroups(),p=rvper(),n=G.reduce((a,g)=>a+g.it.length,0),m=D.rvm,K=D.kop;
- const ctl=`<div class=np>${rvBar()}<div class=card><div class=row><input placeholder="Judul bundel" value="${esc(m.j||'Kumpulan Review Buku')}" onchange="D.rvm.j=this.value;save();R()" style="flex:1;min-width:200px"></div><div class=row><input placeholder="Subjudul, mis. Semester Ganjil 2026/2027" value="${esc(m.s||'')}" onchange="D.rvm.s=this.value;save();R()" style="flex:1;min-width:200px"></div><div class=row><button class=b onclick="window.print()">${ic('print')} Cetak / simpan PDF</button></div><div class=m>${n} review dari ${G.length} guru. Di jendela cetak pilih <b>Simpan sebagai PDF</b>, kertas A4, dan margin bawaan. Satu review menempati satu halaman.</div><div id=rvw></div></div></div>`;
+ return rvBar()+`<div class=row><button class=b onclick="rvNew()">${ic('plus')} Tambah review</button></div>`+(G.length?G.map((g,gi)=>`<div class=card><div class=ch2>${ic('users')}<b>${esc(g.nama)}</b><span class=m>· ${g.it.length} judul</span><span style="margin-left:auto"><button class=b2 onclick="rvNewG(${gi})">${ic('plus')} Judul</button></span></div>${g.it.map(x=>`<div class=g style="flex-wrap:nowrap;align-items:flex-start"><div style="display:flex;gap:10px">${x.cover?`<img src="${x.cover}" style="width:48px;height:66px;object-fit:cover;border-radius:6px;flex:none">`:`<div class=nocvs>${ic('book')}</div>`}<div><b>${esc(x.judul)}</b><div class=m>${esc(pn(x)||'-')} · ${tglS(x.tgl)}</div></div></div><div class=codes><button onclick="rvEdit('${x.id}')">${ic('edit')}</button><button onclick="rvDel('${x.id}')">${ic('trash')}</button></div></div>`).join('')}</div>`).join(''):`<div class=card><div class=empty>${ic('book')}<b>Belum ada review pada periode ini</b><div class=m>Ketuk Tambah review, atau ubah periode di atas.</div></div></div>`)}
+function rvBundel(){const SC=rvSecs(),p=rvper(),m=D.rvm,n=SC.reduce((a,s)=>a+s.gs.reduce((b,g)=>b+g.it.length,0),0),ng=new Set(SC.flatMap(s=>s.gs.map(g=>g.nama.toLowerCase()))).size;
+ const ctl=`<div class=np>${rvBar()}<div class=card><div class=row><input placeholder="Judul bundel" value="${esc(m.j||'Kumpulan Review Buku')}" onchange="D.rvm.j=this.value;save();R()" style="flex:1;min-width:200px"></div><div class=row><input placeholder="Subjudul, mis. Semester Ganjil 2026/2027" value="${esc(m.s||'')}" onchange="D.rvm.s=this.value;save();R()" style="flex:1;min-width:200px"></div><div class=row><button class=b onclick="window.print()">${ic('print')} Cetak / simpan PDF</button></div><div class=m>${n} review dari ${ng} guru. Di jendela cetak pilih <b>Simpan sebagai PDF</b>, kertas A4, dan margin bawaan. Satu review menempati satu halaman. Bila periode mencakup lebih dari satu semester atau tahun ajaran, daftar isi otomatis dibagi per tahun ajaran dan semester.</div><div id=rvw></div></div></div>`;
  if(!n)return ctl+`<div class="card np"><div class=empty>${ic('book')}<b>Belum ada review pada periode ini</b><div class=m>Tambahkan review di tab Daftar review.</div></div></div>`;
- const lines=[];G.forEach(g=>{lines.push({h:g.nama});g.it.forEach(x=>lines.push({x}))});
- const PER=30,tocP=[];let cur=[];lines.forEach(l=>{if(cur.length>=PER||(l.h&&cur.length>=PER-2)){tocP.push(cur);cur=[]}cur.push(l)});if(cur.length)tocP.push(cur);
- const first=2+tocP.length,flat=[];let no=0;G.forEach(g=>g.it.forEach(x=>flat.push(Object.assign({},x,{no:++no,pg:first+no-1}))));
- const by={};flat.forEach(x=>by[x.id]=x);
- const cov=`<div class="sheet cvr">${K.logo?`<img src="${K.logo}" style="height:84px">`:''}<div class=cvk>${esc(K.l1||'')}<br>${esc(K.l2||'')}</div><div class=cvt>${esc(m.j||'Kumpulan Review Buku')}</div>${m.s?`<div class=cvs>${esc(m.s)}</div>`:''}<div class=cvp>Periode ${fp(p[0],p[1])}</div><div class=cvn>${esc(K.sek||'')}</div><div class=cvst>${n} buku · ${G.length} guru pereview</div></div>`;
- const toc=tocP.map((pg,pi)=>`<div class=sheet><div class=tt0>DAFTAR ISI${pi?' (lanjutan)':''}</div>${pg.map(l=>l.h?`<div class=tgh>${esc(l.h)}</div>`:`<div class=tr><span class=tn>${by[l.x.id].no}.</span><span class=tx>${esc(l.x.judul)}${l.x.penulis?' — '+esc(l.x.penulis):''}</span><span class=tl></span><span class=tpn>${by[l.x.id].pg}</span></div>`).join('')}<div class=rvf>Halaman ${pi+2}</div></div>`).join('');
- const rev=flat.map(x=>`<div class=sheet data-j="${esc(x.judul)}"><div class=rvh><span>Guru pereview: <b>${esc(x.nama)}</b></span><span>No. ${x.no}</span></div><div class=rvt><div class=cv>${x.cover?`<img src="${x.cover}">`:`<div class=nocv>${ic('book')}<span>Tanpa cover</span></div>`}</div><div class=rvm><div class=rj>${esc(x.judul)}</div><div>Penulis: ${esc(x.penulis||'-')}</div><div>Tanggal: ${tglS(x.tgl)}</div></div></div><div class=rvl>Catatan / ulasan</div><div class=rvb>${esc(x.catatan||'').replace(/\n/g,'<br>')}</div><div class=rvf>Halaman ${x.pg}</div></div>`).join('');
+ const mTA=new Set(SC.map(s=>s.ta)).size>1,mS=SC.length>1,lines=[],flat=[];let no=0,lastTA='';
+ SC.forEach(s=>{if(mTA&&s.ta!=lastTA){lines.push({h1:'Tahun Ajaran '+s.ta});lastTA=s.ta}if(mS)lines.push({h2:'Semester '+s.sm+(mTA?'':' · Tahun Ajaran '+s.ta)});
+  s.gs.forEach(g=>{lines.push({h:g.nama});g.it.forEach(x=>{const o=Object.assign({},x,{no:++no,nama:g.nama});flat.push(o);lines.push({x:o})})})});
+ const PER=30,tocP=[];let cur=[];lines.forEach(l=>{if(cur.length>=PER||((l.h||l.h1||l.h2)&&cur.length>=PER-3)){tocP.push(cur);cur=[]}cur.push(l)});if(cur.length)tocP.push(cur);
+ const first=2+tocP.length;flat.forEach((x,i)=>x.pg=first+i);
+ const cov=`<div class="sheet cvr"><div class=cvt>${esc(m.j||'Kumpulan Review Buku')}</div>${m.s?`<div class=cvs>${esc(m.s)}</div>`:''}</div>`;
+ const toc=tocP.map((pg,pi)=>`<div class=sheet><div class=tt0>DAFTAR ISI${pi?' (lanjutan)':''}</div>${pg.map(l=>l.h1?`<div class=tg1>${esc(l.h1)}</div>`:l.h2?`<div class=tg2>${esc(l.h2)}</div>`:l.h?`<div class=tgh>${esc(l.h)}</div>`:`<div class=tr><span class=tn>${l.x.no}.</span><span class=tx>${esc(l.x.judul)}${pn(l.x)?' — '+esc(pn(l.x)):''}</span><span class=tl></span><span class=tdt>${tglS(l.x.tgl)}</span><span class=tpn>${l.x.pg}</span></div>`).join('')}<div class=rvf>Halaman ${pi+2}</div></div>`).join('');
+ const rev=flat.map(x=>`<div class=sheet data-j="${esc(x.judul)}"><div class=rvh><b>${esc(x.nama)}</b><span>No. ${x.no}</span></div><div class=rvt><div class=cv>${x.cover?`<img src="${x.cover}">`:`<div class=nocv>${ic('book')}<span>Tanpa cover</span></div>`}</div><div class=rvm><div class=rj>${esc(x.judul)}</div><div>Penulis: ${esc(pn(x)||'-')}</div><div>Tanggal: ${tglS(x.tgl)}</div></div></div><div class=rvl>Catatan / ulasan</div><div class=rvb>${fromWA(x.catatan||'')}</div><div class=rvf>Halaman ${x.pg}</div></div>`).join('');
  return ctl+'<div class=prev>'+cov+toc+rev+'</div>'}
 function vRV(){D.rv=D.rv||[];D.rvm=D.rvm||{};D.rvp=D.rvp||{};
  return `<div class=caps><button class="cap${rvt=='daftar'?' on':''}" onclick="rvt='daftar';R(1)">${ic('book')} Daftar review</button><button class="cap${rvt=='bundel'?' on':''}" onclick="rvt='bundel';R(1)">${ic('doc')} Bundel PDF</button></div>`+(rvt=='daftar'?rvDaftar():rvBundel())}
