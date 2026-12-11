@@ -116,48 +116,62 @@ main.go>*:nth-child(2){animation-delay:.05s}main.go>*:nth-child(3){animation-del
 
 .codes svg.i{width:18px;height:18px}
 .nocvs{width:48px;height:66px;border-radius:6px;background:#e3f2ee;color:var(--p);display:flex;align-items:center;justify-content:center;flex:none}
-.prev{margin:0 auto;width:max-content;zoom:var(--z,1)}
-.sheet{width:190mm;height:276mm;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);margin:0 auto 16px;padding:12mm;box-sizing:border-box;display:flex;flex-direction:column;font-family:"Times New Roman",Times,serif;color:#111;overflow:hidden;break-after:page;page-break-after:always;line-height:1.45}
-.rvh{display:flex;justify-content:space-between;border-bottom:1.5px solid #333;padding-bottom:6px;font-size:13px}
-.rvt{display:flex;gap:18px;margin:14px 0}
-.cv{width:58mm;flex:none}.cv img{width:100%;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
-.nocv{height:80mm;border:1.5px dashed #999;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888;gap:6px}
-.rvm{flex:1;font-size:15px;display:flex;flex-direction:column;gap:6px}.rj{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:6px}
-.rvl{font-weight:700;border-bottom:1px solid #999;margin-bottom:6px;padding-bottom:2px}
-.rvb{flex:1;overflow:hidden;font-size:14px;text-align:justify}
-.rvf{margin-top:auto;padding-top:6px;text-align:center;font-size:12px;color:#555}
-.cvr{align-items:center;justify-content:center;text-align:center;gap:10px}
-.cvk{font-weight:700;color:#555;font-size:15px;border-bottom:1px solid #777;padding-bottom:8px;margin-bottom:40px;width:100%}
-.cvt{font-size:34px;font-weight:700;line-height:1.2;margin-top:30px}.cvs{font-size:20px}.cvp{font-size:15px;color:#444}.cvn{font-size:18px;font-weight:700;margin-top:40px}.cvst{font-size:14px;color:#555}
-.tt0{font-size:22px;font-weight:700;text-align:center;margin-bottom:16px}
-.tgh{font-weight:700;margin:12px 0 4px;border-bottom:1px solid #bbb}
-.tr{display:flex;align-items:baseline;gap:6px;font-size:14px;line-height:1.7}
-.tn{width:28px;flex:none}.tx{max-width:78%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tl{flex:1;border-bottom:1px dotted #777;min-width:10px;transform:translateY(-3px)}.tpn{flex:none;min-width:22px;text-align:right}
-@media print{.caps{display:none!important}.prev{zoom:1!important}.sheet{box-shadow:none;margin:0}.sheet:last-child{break-after:auto;page-break-after:auto}main{padding:0!important}}
-
-.cvr{justify-content:center;align-items:center;text-align:center;gap:0}
-.cvt{font-size:38px;font-weight:700;line-height:1.2;margin:0;padding-bottom:20px;position:relative}
-.cvt:after{content:"";display:block;width:90px;height:3px;background:#333;margin:20px auto 0}
-.cvs{font-size:22px;margin-top:14px}
-.tg1{font-size:16px;font-weight:700;margin:16px 0 4px;border-bottom:2px solid #333;padding-bottom:2px}
-.tg2{font-weight:700;font-style:italic;margin:10px 0 2px}
-.tx{max-width:56%}
-.tdt{flex:none;font-size:12.5px;color:#444;margin-left:8px;min-width:92px;text-align:right}
-.rvb ul,.rvb ol{margin:2px 0;padding-left:22px}.rvb ul ul{list-style:circle}.rvb div{min-height:1.2em}
-
-.sheet{width:210mm;height:297mm;padding:15mm;margin:0 auto 16px;box-sizing:border-box;overflow:hidden}
-.toc,.rv{width:210mm;padding:15mm;box-sizing:border-box;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);margin:0 auto 16px;font-family:"Times New Roman",Times,serif;color:#111;line-height:1.5;min-height:297mm}
-.prev{width:210mm}
-.rvt{display:flex;gap:14px;margin:12px 0 14px;align-items:flex-start}
-.cv{width:34mm;height:50mm;flex:none}.cv img{width:100%;height:100%;object-fit:contain;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.3)}
-.nocv{height:100%;font-size:12px}
-.rj{font-size:20px}.rvm{font-size:14px;gap:4px}
-.rvb{font-size:15px;line-height:1.55;text-align:justify;flex:none;overflow:visible}
-.tr{display:flex;align-items:flex-end;gap:4px;line-height:1.6;margin:3px 0;break-inside:avoid;font-size:14px}
-.tx{max-width:84%;white-space:normal;overflow:visible;text-overflow:clip}
-.tl{flex:1;border-bottom:1px dotted #777;min-width:16px;margin-bottom:6px;transform:none}
-.tpn{flex:none;min-width:24px;text-align:right}
-#probe{position:absolute;left:-99999px;top:0;width:180mm;height:267mm;column-width:180mm;column-gap:0;column-fill:auto;overflow:hidden;visibility:hidden;font-family:"Times New Roman",Times,serif}
+/* ===== Review buku: tampilan layar dan PDF ===== */
+:root{--pw:166mm;--ph:251mm;--rt:#0f766e;--rt2:#0f5f58;--rtl:#e3f2ee}
+.prev{margin:0 auto;width:210mm;zoom:var(--z,1)}
+.sheet,.toc,.rv{width:210mm;padding:22mm 20mm 24mm 24mm;box-sizing:border-box;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18);margin:0 auto 16px;font-family:"Times New Roman",Times,serif;color:#111;line-height:1.5}
+.sheet{height:297mm;display:flex;flex-direction:column;overflow:hidden;break-after:page;page-break-after:always}
+.toc,.rv{min-height:297mm}
+.sheet svg.i,.toc svg.i,.rv svg.i{flex:none}
+/* sampul */
+.cvb{flex:1;border:3px double var(--rt);display:grid;grid-template-rows:1fr auto 1fr;padding:16mm 14mm;text-align:center}
+.cvc svg.i{width:60px;height:60px;stroke-width:1.4;color:var(--rt);margin-bottom:26px}
+.cvt{font-size:40px;font-weight:700;line-height:1.2;margin:0}
+.cvt:after{content:"";display:block;width:100px;height:3px;background:var(--rt);margin:24px auto 0}
+.cvs{font-size:22px;margin-top:20px;color:#333;line-height:1.35}
+.cvbot{align-self:end;font-size:15px;color:#444;line-height:1.8}
+.cvbot b{display:block;font-size:17px;color:#111;letter-spacing:.05em;text-transform:uppercase}
+/* daftar isi */
+.tt0{font-size:26px;font-weight:700;text-align:center;letter-spacing:.1em;margin:0}
+.tt0:after{content:"";display:block;width:70px;height:3px;background:var(--rt);margin:12px auto 18px}
+.tg1{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--rt2);padding:8px 14px;margin:20px 0 8px;border-radius:4px;break-after:avoid}
+.tg1:first-of-type{margin-top:0}
+.tg2{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:700;padding:8px 14px;margin:14px 0 10px;border-left:6px solid var(--rt);background:var(--rtl);color:var(--rt2);break-after:avoid}
+.tg2.g2{border-left-color:#d97706;background:#fdf0d9;color:#92400e}
+.tg2n{display:flex;align-items:center;gap:8px;letter-spacing:.04em;text-transform:uppercase}
+.tg2m{font-size:13px;font-weight:400;font-style:italic;text-align:right}
+.tg1 svg.i,.tg2 svg.i{width:18px;height:18px}
+.tr{display:flex;align-items:baseline;gap:6px;margin:0 0 9px;break-inside:avoid}
+.tb2{flex:0 1 auto;max-width:86%}
+.tx{font-size:15.5px;font-weight:700;line-height:1.35}
+.tm{font-size:13px;color:#555;line-height:1.4;margin-top:1px}
+.tl{flex:1;border-bottom:1.5px dotted #888;min-width:16px;transform:translateY(-4px)}
+.tpn{flex:none;min-width:26px;text-align:right;font-size:16px;font-weight:700}
+/* halaman review */
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--rt);padding-bottom:10px}
+.rvn{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;line-height:1.25}
+.ico{width:32px;height:32px;border-radius:50%;background:var(--rtl);color:var(--rt);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ico svg.i{width:18px;height:18px}
+.rvs{flex:none;font-size:12.5px;font-weight:700;color:var(--rt2);background:var(--rtl);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.rvs.g2{color:#92400e;background:#fdf0d9}
+.rvt{display:flex;gap:18px;margin:18px 0 20px;align-items:flex-start}
+.cv{width:36mm;height:52mm;flex:none}
+.cv img{width:100%;height:100%;object-fit:contain;border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.nocv{height:100%;box-sizing:border-box;border:1.5px dashed #aaa;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888;gap:6px;font-size:12px}
+.nocv svg.i{width:26px;height:26px}
+.rvm{flex:1;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.rj{font-size:24px;font-weight:700;line-height:1.25;margin-bottom:6px}
+.rvi{display:flex;align-items:center;gap:8px}
+.rvi svg.i{width:17px;height:17px;color:var(--rt)}
+.rvl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16.5px;color:var(--rt2);border-bottom:1px solid #b8cfca;margin:6px 0 12px;padding-bottom:5px}
+.rvl svg.i{width:18px;height:18px}
+.rvb{font-size:15.5px;line-height:1.65;text-align:justify}
+.rvb ul,.rvb ol{margin:3px 0;padding-left:24px}
+.rvb li{margin:3px 0}
+.rvb li::marker{color:var(--rt)}
+.rvb ul ul{list-style:circle}
+.rvb div{min-height:1.2em}
+#probe{position:absolute;left:-99999px;top:0;width:var(--pw);height:var(--ph);column-width:var(--pw);column-gap:0;column-fill:auto;overflow:hidden;visibility:hidden;font-family:"Times New Roman",Times,serif}
 #probe .rv,#probe .toc{width:auto;padding:0;margin:0;box-shadow:none;min-height:0}
 .symp{position:fixed;left:8px;right:8px;bottom:70px;max-width:520px;margin:auto;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.28);padding:10px;z-index:25;display:none}
 .symp.open{display:block}
@@ -165,7 +179,7 @@ main.go>*:nth-child(2){animation-delay:.05s}main.go>*:nth-child(3){animation-del
 .symh button{border:0;background:#e3f2ee;border-radius:8px;width:34px;height:34px}
 .symg{display:flex;flex-wrap:wrap;gap:6px}
 .symg button{min-width:40px;height:40px;font-size:18px;border:1px solid #d5dedb;background:#f6faf9;border-radius:8px;padding:0 6px}
-@media print{.sheet{width:180mm;height:266mm;padding:0;margin:0;box-shadow:none}.toc,.rv{width:auto;padding:0;margin:0;box-shadow:none;min-height:0}.rv{break-before:page}.toc{break-after:page}.symp{display:none!important}body,html{background:#fff!important}}
+@media print{.caps{display:none!important}.prev{width:auto!important;zoom:1!important;margin:0!important}.sheet{width:var(--pw);height:calc(var(--ph) - 1mm);padding:0;margin:0;box-shadow:none}.sheet:last-child{break-after:auto;page-break-after:auto}.toc,.rv{width:auto;padding:0;margin:0;box-shadow:none;min-height:0}.rv{break-before:page}.toc{break-after:page}main{padding:0!important}.symp{display:none!important}body,html{background:#fff!important}}
 </style><style id=pg></style></head><body>
 <header><button id=hb onclick="tm()" aria-label="Menu" aria-expanded="false"><svg class=i viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span id=ht>Absensi Briefing Guru</span></header><div id=ov onclick="tm(0)"></div><aside id=dr aria-label="Menu"></aside><main id="m"></main><div id=symp class=symp></div><div id=probe></div>
 <script>
@@ -173,7 +187,7 @@ const K='absen_v1',C=['1','p','ib','i','s','0'],H=['Minggu','Senin','Selasa','Ra
 let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 D=D||{guru:[],hari:[],abs:{},per:{},judul:'Rekap Kehadiran Briefing'};
 D.ket=D.ket||{};D.kop=D.kop||{};D.nt=D.nt||NT0();D.bk=D.bk||[];D.rv=D.rv||[];D.rvm=D.rvm||{};D.rvp=D.rvp||{};fixJ();
-const IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',check:'<path d="M5 13l4 4L19 7"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',slash:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',mail:'<path d="M4 4h16v16H4zM4 8l8 6 8-6"/>',thermo:'<path d="M14 14.8V4a2 2 0 00-4 0v10.8a4 4 0 104 0z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/>',save:'<path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2zM17 21v-8H7v8M7 3v5h8"/>',edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>',download:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',users:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>',book:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/>',doc:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"/>',table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',chat:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 5v14c0 1.7-4 3-9 3s-9-1.3-9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',layers:'<path d="M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'},
+const IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',check:'<path d="M5 13l4 4L19 7"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',slash:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',mail:'<path d="M4 4h16v16H4zM4 8l8 6 8-6"/>',thermo:'<path d="M14 14.8V4a2 2 0 00-4 0v10.8a4 4 0 104 0z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/>',save:'<path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2zM17 21v-8H7v8M7 3v5h8"/>',edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>',download:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',users:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>',book:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/>',doc:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"/>',table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',chat:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 5v14c0 1.7-4 3-9 3s-9-1.3-9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',layers:'<path d="M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',user:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'},
 SI={'1':'check',p:'shield',ib:'slash',i:'mail',s:'thermo','0':'help'},
 ic=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
 let T=0,qg='';
@@ -197,7 +211,7 @@ const cls=j=>j.t=='L'?'R':j.t=='A'?'Y':'';
 const MN=[['Beranda','<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'],['Harian','<path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/>'],['Isi per Guru','<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'],['Rekap','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>'],['Dokumen','<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"/>'],['Notulensi','<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'],['Review Buku','<path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/>'],['Riwayat','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['Hari Khusus','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],['Pengaturan','<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>']];
 function tm(o){const d=$('#dr'),x=o===undefined?!d.classList.contains('o'):!!o;d.classList.toggle('o',x);$('#ov').classList.toggle('o',x);$('#hb').setAttribute('aria-expanded',x)}
 document.addEventListener('keydown',e=>{if(e.key=='Escape')tm(0)});
-function R0(a){if(a)$('#symp').classList.remove('open');const m=$('#m');m.classList.remove('go');if(a){void m.offsetWidth;m.classList.add('go')}$('#m').innerHTML=[vB,vH,vQ,vR,vD,vN,vRV,vW,vK,vS][T]();$('#pg').textContent=(T==6?'@page{size:A4 portrait;margin:15mm;@bottom-center{content:counter(page);font-size:10px;color:#555}}@page:first{@bottom-center{content:none}}':'@page{size:'+(T==4?'A4 portrait':'landscape')+';margin:12mm}');$('#ht').textContent=MN[T][0];$('#dr').innerHTML='<div class=brand><img src=icon.svg alt=""><div><b>Absensi Briefing</b><span>Kehadiran dan notulensi guru</span></div></div>'+MN.map((x,i)=>`<button class="${i==T?'on':''}" onclick="T=${i};tm(0);R(1);scrollTo(0,0)"><svg class=i viewBox="0 0 24 24">${x[1]}</svg>${x[0]}</button>`).join('')}
+function R0(a){if(a)$('#symp').classList.remove('open');const m=$('#m');m.classList.remove('go');if(a){void m.offsetWidth;m.classList.add('go')}$('#m').innerHTML=[vB,vH,vQ,vR,vD,vN,vRV,vW,vK,vS][T]();$('#pg').textContent=(T==6?'@page{size:A4 portrait;margin:22mm 20mm 24mm 24mm;@bottom-center{content:counter(page);font-size:11px;color:#555}}@page:first{@bottom-center{content:none}}':'@page{size:'+(T==4?'A4 portrait':'landscape')+';margin:12mm}');$('#ht').textContent=MN[T][0];$('#dr').innerHTML='<div class=brand><img src=icon.svg alt=""><div><b>Absensi Briefing</b><span>Kehadiran dan notulensi guru</span></div></div>'+MN.map((x,i)=>`<button class="${i==T?'on':''}" onclick="T=${i};tm(0);R(1);scrollTo(0,0)"><svg class=i viewBox="0 0 24 24">${x[1]}</svg>${x[0]}</button>`).join('')}
 
 /* HARIAN */
 const LB={'1':'Hadir',p:'Piket',ib:'Izin tidak briefing',i:'Izin',s:'Sakit','0':'Tanpa keterangan'};
@@ -292,7 +306,8 @@ function fromWA(t){const inl=x=>esc(x).replace(/(^|[\s(])\*([^*\n]+)\*(?=$|[\s.,
  let h='',lst='',sub=0,m;
  const es=()=>{if(sub){h+='</li></ul>';sub=0}},el=()=>{es();if(lst){h+='</li></'+lst+'>';lst=''}};
  (t||'').split('\n').forEach(l=>{
-  if(m=l.match(/^- (.*)$/)){es();if(lst=='ul')h+='</li>';else{el();h+='<ul>';lst='ul'}h+='<li>'+inl(m[1])}
+  if(m=l.match(/^( +)(.*)$/)){el();const v=Math.min(4,Math.ceil(m[1].length/2));h+='<div data-in='+v+' style="margin-left:'+v*1.6+'em">'+(m[2].trim()?inl(m[2]):'<br>')+'</div>'}
+  else if(m=l.match(/^- (.*)$/)){es();if(lst=='ul')h+='</li>';else{el();h+='<ul>';lst='ul'}h+='<li>'+inl(m[1])}
   else if(m=l.match(/^\s{2,}o (.*)$/)){if(lst!='ul'){el();h+='<ul><li>';lst='ul'}if(!sub){h+='<ul>';sub=1}else h+='</li>';h+='<li>'+inl(m[1])}
   else if(m=l.match(/^\d+\. (.*)$/)){es();if(lst=='ol')h+='</li>';else{el();h+='<ol>';lst='ol'}h+='<li>'+inl(m[1])}
   else{el();h+='<div>'+(l.trim()?inl(l):'<br>')+'</div>'}});
@@ -305,7 +320,7 @@ function toWA(root){let o='';const nl=()=>{if(o&&!o.endsWith('\n'))o+='\n'},isL=
   if(t=='BR'){o+='\n';return}
   if(isL(n)){nl();let k=0;n.childNodes.forEach(c=>{if(c.nodeType==1&&c.tagName=='LI'){k++;li(c,t,k)}else w(c)});return}
   const st=n.style||{},b=t=='B'||t=='STRONG'||st.fontWeight=='bold'||+st.fontWeight>=600,i=t=='I'||t=='EM'||st.fontStyle=='italic';
-  if(t=='DIV'||t=='P')nl();
+  if(t=='DIV'||t=='P')nl();if(t=='DIV'&&n.dataset&&+n.dataset.in>0)o+='  '.repeat(Math.min(4,+n.dataset.in));
   const s0=o.length;n.childNodes.forEach(w);
   if(b||i){const g=o.slice(s0),l=g.match(/^\s*/)[0],r=g.match(/\s*$/)[0],c=g.trim();if(c)o=o.slice(0,s0)+l+(b?'*':'')+(i?'_':'')+c+(i?'_':'')+(b?'*':'')+r}};
  root.childNodes.forEach(w);return o.replace(/\u00a0/g,' ').replace(/\n+$/,'')}
@@ -314,10 +329,17 @@ document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s.ra
 function fm(k){if(!lt||!document.contains(lt))return alert('Ketuk dulu kotak isian yang ingin diformat.');
  lt.focus();if(lr){const s=getSelection();s.removeAllRanges();s.addRange(lr)}
  const c=x=>document.execCommand(x);
- if(k=='b')c('bold');else if(k=='i')c('italic');else if(k=='p')c('insertUnorderedList');else if(k=='n')c('insertOrderedList');
+ if(k=='b')c('bold');else if(k=='i')c('italic');else if(k=='p')c('insertUnorderedList');else if(k=='n')c('insertOrderedList');else if(k=='in')ind(1);else if(k=='out')ind(-1);
  else{let n=getSelection().anchorNode;n=n&&(n.nodeType==1?n:n.parentNode);const q=n&&n.closest('li');
-  if(!q){c('insertUnorderedList');c('indent')}else if(q.parentNode.parentNode.tagName=='LI')c('outdent');else c('indent')}
+  if(!q){c('insertUnorderedList');c('indent')}else if(lvl(q)>1)c('outdent');else c('indent')}
  lt.dispatchEvent(new Event('input',{bubbles:true}))}
+const lvl=x=>{let d=0;while(x&&x!==lt){if(x.tagName=='UL'||x.tagName=='OL')d++;x=x.parentNode}return d};
+function ind(d){const s=getSelection();if(!s.rangeCount)return;let n=s.anchorNode;n=n&&(n.nodeType==1?n:n.parentNode);const q=n&&n.closest&&n.closest('li');
+ if(q){const nest=lvl(q)>1;if(d>0&&!nest)document.execCommand('indent');else if(d<0&&nest)document.execCommand('outdent');return}
+ const inb=x=>{while(x&&x!==lt){if(x.tagName=='DIV')return 1;x=x.parentNode}return 0};
+ if(!inb(s.anchorNode))document.execCommand('formatBlock',false,'div');
+ const r=getSelection().getRangeAt(0);
+ [...lt.children].filter(c=>c.tagName=='DIV'&&r.intersectsNode(c)).forEach(b=>{const v=Math.max(0,Math.min(4,(+b.dataset.in||0)+d));if(v){b.dataset.in=v;b.style.marginLeft=v*1.6+'em'}else{delete b.dataset.in;b.style.marginLeft=''}})}
 function kdc(e){if(e.key!='Tab')return;let n=getSelection().anchorNode;n=n&&(n.nodeType==1?n:n.parentNode);if(n&&n.closest&&n.closest('li')){e.preventDefault();document.execCommand(e.shiftKey?'outdent':'indent')}}
 function pst(e){e.preventDefault();document.execCommand('insertHTML',false,fromWA((e.clipboardData||window.clipboardData).getData('text/plain').replace(/\r/g,'')))}
 
@@ -381,7 +403,7 @@ function nTxt(d){const n=D.nt.not[d]||{info:'',seg:[]},o=['*'+nTgl(d)+'*'];
  return o.join('\n')}
 function vN(){const sv=(D.nt.sv=D.nt.sv||{})[nd],n=D.nt.not[nd]||{info:'',seg:[]},J=D.nt.jenis;
  if(sv)return `<div class=card><div class=row><b style="font-size:17px">${nTgl(nd)}</b>${bdg(1)}</div><div class=ce style="max-height:none;background:var(--bg)">${fromWA(nTxt(nd))}</div></div><div class=bar><button class=b2 onclick="edN()">${ic('edit')} Edit</button><button class=b onclick="cp(nTxt(nd))">${ic('copy')} Salin untuk grup</button></div>`;
- return `<div class="card tb np"><div class=row style="margin:0;gap:6px"><b class=m>Format:</b><button class=b2 onmousedown="event.preventDefault()" onclick="fm('b')"><b>B</b></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('i')"><i>I</i></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('p')">• Poin</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('s')">o Sub</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('n')">1. Nomor</button><button class=b2 onmousedown="event.preventDefault()" onclick="symT()">→ Simbol</button></div><div class=m style="margin-top:6px">Ketuk kotak isian, lalu ketuk tombol format. Enter pada daftar otomatis melanjutkan poin atau nomor, Tab menjadikannya sub-poin.</div></div>
+ return `<div class="card tb np"><div class=row style="margin:0;gap:6px"><b class=m>Format:</b><button class=b2 onmousedown="event.preventDefault()" onclick="fm('b')"><b>B</b></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('i')"><i>I</i></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('p')">• Poin</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('s')">o Sub</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('n')">1. Nomor</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('in')">⇥ Menjorok</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('out')">⇤ Kembali</button><button class=b2 onmousedown="event.preventDefault()" onclick="symT()">→ Simbol</button></div><div class=m style="margin-top:6px">Ketuk kotak isian, lalu ketuk tombol format. Enter pada daftar otomatis melanjutkan poin atau nomor, Tab menjadikannya sub-poin. <b>Menjorok</b> menggeser baris biasa ke kanan (sampai 4 tingkat).</div></div>
 <div class=card><b style="font-size:17px">Langkah 1: Tanggal dan informasi</b><div class=row style="margin:8px 0"><input type=date value="${nd}" onchange="nd=this.value||nd;R()"><b>${HN[pd(nd).getDay()]}</b>${bdg(0)}</div><div class="fmt ce" style="min-height:170px" contenteditable=true onkeydown="kdc(event)" onpaste="pst(event)" oninput="nN(nd).info=toWA(this);save();pvu()">${fromWA(n.info)}</div></div>
 <div class=card><b style="font-size:17px">Langkah 2: Pembacaan buku / review buku</b><div class=m>Lewati langkah ini bila hari ini tidak ada segmen.</div>${(n.seg||[]).map(segC).join('')}<div class=row style="margin-top:10px"><select id=sj>${J.map(j=>`<option value="${j.id}">${esc(j.nama)}</option>`).join('')}</select><button class=b2 onclick="addS()">${ic('plus')} Tambah segmen</button></div></div>
 <div class=card><b>Pratinjau teks untuk grup</b><pre id=pv style="white-space:pre-wrap;font:inherit;margin:8px 0">${esc(nTxt(nd))}</pre></div>
@@ -433,7 +455,7 @@ function rvSave(){if(!rvd.nama.trim())return alert('Isi nama guru yang mereview 
  const o=Object.assign({},rvd);delete o.isNew;const i=D.rv.findIndex(x=>x.id==o.id);if(i<0)D.rv.push(o);else D.rv[i]=o;save();rvd=null;tt('Review tersimpan ✓');R()}
 function rvDel(id){if(confirm('Hapus review ini?')){D.rv=D.rv.filter(x=>x.id!=id);save();R()}}
 function rvCv(f){if(f)rsz(f,600,u=>{rvd.cover=u;R()})}
-const fmtBar=()=>`<div class="card tb np"><div class=row style="margin:0;gap:6px"><b class=m>Format:</b><button class=b2 onmousedown="event.preventDefault()" onclick="fm('b')"><b>B</b></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('i')"><i>I</i></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('p')">• Poin</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('s')">o Sub</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('n')">1. Nomor</button><button class=b2 onmousedown="event.preventDefault()" onclick="symT()">→ Simbol</button></div><div class=m style="margin-top:6px">Ketuk kotak catatan, lalu ketuk tombol format. Enter pada daftar otomatis melanjutkan poin atau nomor.</div></div>`;
+const fmtBar=()=>`<div class="card tb np"><div class=row style="margin:0;gap:6px"><b class=m>Format:</b><button class=b2 onmousedown="event.preventDefault()" onclick="fm('b')"><b>B</b></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('i')"><i>I</i></button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('p')">• Poin</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('s')">o Sub</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('n')">1. Nomor</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('in')">⇥ Menjorok</button><button class=b2 onmousedown="event.preventDefault()" onclick="fm('out')">⇤ Kembali</button><button class=b2 onmousedown="event.preventDefault()" onclick="symT()">→ Simbol</button></div><div class=m style="margin-top:6px">Ketuk kotak catatan, lalu ketuk tombol format. Enter pada daftar otomatis melanjutkan poin atau nomor. <b>Menjorok</b> menggeser baris biasa ke kanan (sampai 4 tingkat); pada poin, menjadi sub-poin.</div></div>`;
 function rvForm(){const d=rvd;
  return fmtBar()+`<div class=card><b style="font-size:17px">${d.isNew?'Review baru':'Ubah review'}</b>
 <div class=row style="margin-top:10px"><input list=gl placeholder="Nama guru" value="${esc(d.nama)}" oninput="rvd.nama=this.value" style="flex:1;min-width:180px"><datalist id=gl>${D.guru.map(g=>`<option value="${esc(g.nama)}">`).join('')}</datalist><input type=date value="${d.tgl}" onchange="rvd.tgl=this.value||rvd.tgl"></div>
@@ -452,19 +474,22 @@ function rvBundel(){const SC=rvSecs(),m=D.rvm,mo=m.o||'abjad',al=(a,b)=>a.judul.
  SC.forEach(s=>s.gs.forEach(g=>g.it.forEach(x=>all.push(Object.assign({},x,{nama:g.nama})))));
  const n=all.length,ng=new Set(all.map(x=>x.nama.toLowerCase())).size;
  const ctl=`<div class=np>${rvBar()}<div class=card><div class=row><input placeholder="Judul bundel" value="${esc(m.j||'Kumpulan Review Buku')}" onchange="D.rvm.j=this.value;save();R()" style="flex:1;min-width:200px"></div><div class=row><input placeholder="Subjudul, mis. Semester Ganjil 2026/2027" value="${esc(m.s||'')}" onchange="D.rvm.s=this.value;save();R()" style="flex:1;min-width:200px"></div>
-<div class=row><span class=m>Susunan daftar isi</span><select onchange="D.rvm.o=this.value;save();R()"><option value=abjad ${mo=='abjad'?'selected':''}>Abjad judul</option><option value=ta ${mo=='ta'?'selected':''}>Per tahun ajaran dan semester</option></select></div>
+<div class=row><span class=m>Susunan daftar isi</span><select onchange="D.rvm.o=this.value;save();R()"><option value=abjad ${mo=='abjad'?'selected':''}>Abjad judul</option><option value=ta ${mo=='ta'?'selected':''}>Per tahun ajaran dan semester (urut abjad judul)</option></select></div>
 <div class=row><span class=m>Judul bagian catatan</span><select onchange="D.rvm.l=this.value;save();R()">${lblO.map(o=>`<option ${o==lbl()?'selected':''}>${esc(o)}</option>`).join('')}</select></div>
-<div class=row><button class=b onclick="window.print()">${ic('print')} Cetak / simpan PDF</button></div><div class=m>${n} review dari ${ng} guru. <span id=rvt></span> Di jendela cetak pilih <b>Simpan sebagai PDF</b>, kertas A4, dan margin bawaan. Ukuran huruf seragam; review yang panjang otomatis berlanjut ke halaman berikutnya.</div></div></div>`;
+<div class=row><button class=b onclick="window.print()">${ic('print')} Cetak / simpan PDF</button></div><div class=m>${n} review dari ${ng} guru. <span id=rvt></span> Di jendela cetak pilih <b>Simpan sebagai PDF</b>, kertas A4, margin <b>Default</b>, skala <b>100</b>, dan matikan <b>Header dan footer</b>. Review yang panjang otomatis berlanjut ke halaman berikutnya.</div></div></div>`;
  if(!n)return ctl+`<div class="card np"><div class=empty>${ic('book')}<b>Belum ada review pada periode ini</b><div class=m>Tambahkan review di tab Daftar review.</div></div></div>`;
  let lines=[],flat=[];
- if(mo=='abjad'){flat=all.slice().sort(al);lines=flat.map(x=>({x}))}
- else{const mTA=new Set(SC.map(s=>s.ta)).size>1,mS=SC.length>1;let lastTA='';
-  SC.forEach(s=>{if(mTA&&s.ta!=lastTA){lines.push({h1:'Tahun Ajaran '+s.ta});lastTA=s.ta}if(mS)lines.push({h2:'Semester '+s.sm+(mTA?'':' · Tahun Ajaran '+s.ta)});
-   s.gs.forEach(g=>{lines.push({h:g.nama});g.it.slice().sort(al).forEach(x=>{const o=Object.assign({},x,{nama:g.nama});flat.push(o);lines.push({x:o})})})})}
- const row=l=>l.h1?`<div class=tg1>${esc(l.h1)}</div>`:l.h2?`<div class=tg2>${esc(l.h2)}</div>`:l.h?`<div class=tgh>${esc(l.h)}</div>`:`<div class=tr><span class=tx>${esc(l.x.judul)} - ${esc(l.x.nama)} (${tglS(l.x.tgl)})</span><span class=tl></span><span class=tpn data-pg="${l.x.id}">00</span></div>`;
- const cov=`<div class="sheet cvr"><div class=cvt>${esc(m.j||'Kumpulan Review Buku')}</div>${m.s?`<div class=cvs>${esc(m.s)}</div>`:''}</div>`,
+ if(mo=='abjad'){flat=all.slice().sort(al);lines=flat.map(x=>({x,ab:1}))}
+ else{const mTA=new Set(SC.map(s=>s.ta)).size>1;let lastTA='';
+  SC.forEach(s=>{if(mTA&&s.ta!=lastTA){lines.push({h1:'Tahun Ajaran '+s.ta});lastTA=s.ta}
+   const y=s.ta.split('/');lines.push({h2:s.sm,rng:s.sm=='Ganjil'?'Juli – Desember '+y[0]:'Januari – Juni '+y[1],ta:mTA?'':'Tahun Ajaran '+s.ta});
+   const its=[];s.gs.forEach(g=>g.it.forEach(x=>its.push(Object.assign({},x,{nama:g.nama}))));
+   its.sort(al).forEach(x=>{flat.push(x);lines.push({x})})})}
+ const row=l=>l.h1?`<div class=tg1>${ic('layers')}<span>${esc(l.h1)}</span></div>`:l.h2?`<div class="tg2${l.h2=='Genap'?' g2':''}"><span class=tg2n>${ic('cal')}<span>Semester ${esc(l.h2)}</span></span><span class=tg2m>${esc(l.ta?l.ta+' · '+l.rng:l.rng)}</span></div>`:`<div class=tr><div class=tb2><div class=tx>${esc(l.x.judul)}</div><div class=tm>${esc(l.x.nama)} · ${tglS(l.x.tgl)}${l.ab?' · Semester '+taOf(l.x.tgl).sm+' '+taOf(l.x.tgl).ta:''}</div></div><span class=tl></span><span class=tpn data-pg="${l.x.id}">00</span></div>`;
+ const sek=(D.kop&&D.kop.sek)||'';
+ const cov=`<div class="sheet cvr"><div class=cvb><div></div><div class=cvc>${ic('book')}<div class=cvt>${esc(m.j||'Kumpulan Review Buku')}</div>${m.s?`<div class=cvs>${esc(m.s)}</div>`:''}</div><div class=cvbot>${sek?`<b>${esc(sek)}</b>`:''}<div>${n} review · ${ng} guru</div></div></div></div>`,
  toc=`<div class=toc><div class=tt0>DAFTAR ISI</div>${lines.map(row).join('')}</div>`,
- rev=flat.map(x=>`<div class=rv data-id="${x.id}"><div class=rvh><b>${esc(x.nama)}</b></div><div class=rvt><div class=cv>${x.cover?`<img src="${x.cover}">`:`<div class=nocv>${ic('book')}<span>Tanpa cover</span></div>`}</div><div class=rvm><div class=rj>${esc(x.judul)}</div><div>Penulis: ${esc(pn(x)||'-')}</div><div>Tanggal: ${tglS(x.tgl)}</div></div></div>${lbl()=='(tanpa judul bagian)'?'':`<div class=rvl>${esc(lbl())}</div>`}<div class=rvb>${fromWA(x.catatan||'')}</div></div>`).join('');
+ rev=flat.map(x=>{const o=taOf(x.tgl);return `<div class=rv data-id="${x.id}"><div class=rvh><div class=rvn><span class=ico>${ic('user')}</span><span>${esc(x.nama)}</span></div><span class="rvs${o.sm=='Genap'?' g2':''}">Semester ${o.sm} ${o.ta}</span></div><div class=rvt><div class=cv>${x.cover?`<img src="${x.cover}">`:`<div class=nocv>${ic('book')}<span>Tanpa cover</span></div>`}</div><div class=rvm><div class=rj>${esc(x.judul)}</div><div class=rvi>${ic('edit')}<span>Penulis: ${esc(pn(x)||'-')}</span></div><div class=rvi>${ic('cal')}<span>Tanggal: ${tglS(x.tgl)}</span></div></div></div>${lbl()=='(tanpa judul bagian)'?'':`<div class=rvl>${ic('list')}<span>${esc(lbl())}</span></div>`}<div class=rvb>${fromWA(x.catatan||'')}</div></div>`}).join('');
  return ctl+'<div class=prev>'+cov+toc+rev+'</div>'}
 function vRV(){D.rv=D.rv||[];D.rvm=D.rvm||{};D.rvp=D.rvp||{};
  return `<div class=caps><button class="cap${rvt=='daftar'?' on':''}" onclick="rvt='daftar';R(1)">${ic('book')} Daftar review</button><button class="cap${rvt=='bundel'?' on':''}" onclick="rvt='bundel';R(1)">${ic('doc')} Bundel PDF</button></div>`+(rvt=='daftar'?rvDaftar():rvBundel())}
